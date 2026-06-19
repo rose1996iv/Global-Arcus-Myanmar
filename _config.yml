@@ -1,2 +1,8 @@
-# Disable Jekyll processing for GitHub Pages
+# Disable Jekyll processing - serve as static site only
 skip_processing: true
+plugins:
+  - jekyll/no_gemfile
+exclude:
+  - .github
+  - README.md
+  - LICENSE
