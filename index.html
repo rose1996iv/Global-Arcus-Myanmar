@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Global Arcus Study in India Myanmar - scholarships, university guidance, visa support, airport pickup, and student services for Myanmar students.">
+  <title>Global Arcus Myanmar | Study in India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5b6576;
+      --line: #dde5ef;
+      --paper: #ffffff;
+      --soft: #f5f8fc;
+      --deep: #0d2a4c;
+      --blue: #0478d8;
+      --cyan: #00a8d8;
+      --green: #0f8f6a;
+      --gold: #d89b10;
+      --red: #c94a3f;
+      --shadow: 0 18px 48px rgba(12, 32, 64, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Inter", "Noto Sans Myanmar", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid rgba(221, 229, 239, 0.86);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--deep);
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(13, 42, 76, 0.12);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #344056;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--blue);
+      border-color: var(--cyan);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 8px;
+      color: var(--deep);
+      cursor: pointer;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      border: 1px solid var(--blue);
+      box-shadow: 0 10px 24px rgba(4, 120, 216, 0.23);
+    }
+
+    .cta.secondary {
+      background: #fff;
+      color: var(--deep);
+      border-color: rgba(13, 42, 76, 0.2);
+      box-shadow: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 74px);
+      overflow: hidden;
+      color: #fff;
+      background: var(--deep);
+      display: flex;
+      align-items: stretch;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.04) contrast(1.04);
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 22, 39, 0.9), rgba(7, 22, 39, 0.68) 48%, rgba(7, 22, 39, 0.36)),
+        linear-gradient(180deg, rgba(7, 22, 39, 0.2), rgba(7, 22, 39, 0.82));
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 74px 0 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.72fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .hero h1 {
+      margin: 22px 0 18px;
+      font-size: 4rem;
+      line-height: 1.04;
+      max-width: 780px;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-panel {
+      align-self: end;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.54);
+    }
+
+    .hero-panel img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #2f3f50;
+    }
+
+    .hero-panel h2 {
+      margin: 18px 0 6px;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .hero-panel p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .stats-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: -1px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stats-grid {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      padding: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--deep);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    section {
+      padding: 84px 0;
+    }
+
+    .section-soft {
+      background: var(--soft);
+    }
+
+    .section-deep {
+      background: var(--deep);
+      color: #fff;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .kicker {
+      color: var(--blue);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    h2 {
+      margin: 10px 0 12px;
+      font-size: 2.35rem;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .section-head p,
+    .lead {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.03rem;
+    }
+
+    .section-deep .section-head p,
+    .section-deep .lead {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 10px 32px rgba(12, 32, 64, 0.06);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: #e8f5fc;
+      color: #075985;
+      margin-bottom: 14px;
+    }
+
+    .tag.green {
+      background: #e7f7f0;
+      color: #087052;
+    }
+
+    .tag.gold {
+      background: #fff4d6;
+      color: #8a5b00;
+    }
+
+    .tag.red {
+      background: #ffebe7;
+      color: #9e3127;
+    }
+
+    .clarity {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      border: 1px solid rgba(216, 155, 16, 0.34);
+      background: #fffaf0;
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .clarity h3 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      color: #744600;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .media-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .photo-stack {
+      display: grid;
+      grid-template-columns: 1fr 0.72fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .photo-stack img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.18);
+    }
+
+    .photo-stack img:first-child {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-stack img:last-child {
+      aspect-ratio: 3 / 4;
+    }
+
+    .steps {
+      counter-reset: steps;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .step::before {
+      counter-increment: steps;
+      content: "0" counter(steps);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 32px;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--deep);
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.94rem;
+    }
+
+    .table-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .search {
+      width: min(420px, 100%);
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 32px rgba(12, 32, 64, 0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+      font-size: 0.94rem;
+    }
+
+    th {
+      text-align: left;
+      background: #edf4fb;
+      color: #243349;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    th,
+    td {
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #f8fbff;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.75rem;
+      background: #e8f5fc;
+      color: #075985;
+      white-space: nowrap;
+    }
+
+    .pill.gold {
+      background: #fff4d6;
+      color: #8a5b00;
+    }
+
+    .pill.green {
+      background: #e7f7f0;
+      color: #087052;
+    }
+
+    .highlight-row {
+      background: #eef6ff;
+    }
+
+    .money {
+      font-weight: 900;
+      color: var(--deep);
+    }
+
+    .contact-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      border-radius: 8px;
+      padding: 28px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .contact-card h3 {
+      margin: 0 0 14px;
+    }
+
+    .contact-card p {
+      margin: 8px 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .video-card {
+      overflow: hidden;
+      border-radius: 8px;
+      background: #061728;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    footer {
+      padding: 28px 0;
+      background: #071627;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 74px;
+        display: none;
+        padding: 18px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .hero-inner,
+      .media-split,
+      .clarity,
+      .contact-band {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        padding: 62px 0 34px;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .stats-grid,
+      .grid-3,
+      .grid-2,
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-shell {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .brand strong {
+        font-size: 0.96rem;
+      }
+
+      .cta.nav-cta {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.28rem;
+      }
+
+      h2 {
+        font-size: 1.82rem;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .stats-grid,
+      .grid-3,
+      .grid-2,
+      .steps,
+      .photo-stack {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 1px solid var(--line);
+      }
+
+      .table-tools {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Global Arcus Myanmar home">
+        <img src="Logo.png" alt="Global Arcus Study in India logo">
+        <strong>Global Arcus <span>Study in India Myanmar</span></strong>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#services">ဝန်ဆောင်မှုများ</a>
+        <a href="#scholarship">Scholarship</a>
+        <a href="#process">လျှောက်ထားပုံ</a>
+        <a href="#universities">Universities</a>
+        <a href="#contact">ဆက်သွယ်ရန်</a>
+      </nav>
+      <a class="cta nav-cta" href="https://www.globalarcus.com/apply-now.aspx" target="_blank" rel="noreferrer">Apply Now</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img src="Airport pickup delhi.jpg" alt="Myanmar students arriving in India with Global Arcus support">
+      </div>
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Myanmar students • India education pathway</span>
+          <h1 id="hero-title">Global Arcus Study in India Myanmar</h1>
+          <p>
+            အိန္ဒိယနိုင်ငံရှိ အဆင့်မြင့်တက္ကသိုလ်များ၊ partial scholarship, visa guidance,
+            airport pickup နှင့် arrival support များကို Myanmar students အတွက် စနစ်တကျချိတ်ဆက်ပေးသော education pathway။
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="https://www.globalarcus.com/apply-now.aspx" target="_blank" rel="noreferrer">Online Application</a>
+            <a class="cta secondary" href="#scholarship">Scholarship Details</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Global Arcus Myanmar brand">
+          <img src="gamm.png" alt="Global Arcus Study in India Myanmar logo artwork">
+          <h2>Affordable quality education with real arrival support.</h2>
+          <p>
+            မြန်မာကျောင်းသားများအတွက် Graphic Era special rate, free accommodation options,
+            and airport arrival coordination ကို research data အတိုင်းစုစည်းဖော်ပြထားသည်။
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="stats-strip" aria-label="Global Arcus key figures">
+      <div class="stats-grid">
+        <div class="stat"><strong>12+</strong><span>Years of experience</span></div>
+        <div class="stat"><strong>10K+</strong><span>International students</span></div>
+        <div class="stat"><strong>40+</strong><span>Student nationalities</span></div>
+        <div class="stat"><strong>12+</strong><span>Myanmar enrolments</span></div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="kicker">Student Services</span>
+          <h2>လျှောက်ထားချိန်ကနေ campus ရောက်တဲ့အထိ support ပေးတဲ့ ecosystem</h2>
+          <p>
+            Global Arcus သည် counselling, admission, scholarship guidance, visa assistance, payment guidance
+            နှင့် travel coordination ကို one-stop process အနေနဲ့စီစဉ်ပေးသည်။
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">Counselling</span>
+            <h3>Career & Course Guidance</h3>
+            <p>ကျောင်းသား၏ interest, budget, education background အပေါ်မူတည်ပြီး bachelor, master, diploma, online mode စသည့် pathway များကိုရွေးချယ်ကူညီပေးသည်။</p>
+          </article>
+          <article class="card">
+            <span class="tag green">Scholarship</span>
+            <h3>Partial Scholarship Access</h3>
+            <p>အဆောင်နှင့်စားစရိတ်အထောက်အပံ့၊ tuition discount, university-linked scholarship options များကို qualifying test/result အပေါ်မူတည်၍ချိတ်ဆက်ပေးသည်။</p>
+          </article>
+          <article class="card">
+            <span class="tag gold">Travel</span>
+            <h3>Flight & Airport Pickup</h3>
+            <p>သတ်မှတ်ချက်ပြည့်မီသော students များအတွက် free flight ticket offer နှင့် India airport arrival pickup coordination ပါဝင်နိုင်သည်။</p>
+          </article>
+          <article class="card">
+            <span class="tag">Visa</span>
+            <h3>Student Visa Assistance</h3>
+            <p>Provisional admission letter, visa letter, passport, education certificates, bank statement, photos စသည့် document checklist များကိုပြင်ဆင်ကူညီပေးသည်။</p>
+          </article>
+          <article class="card">
+            <span class="tag red">Payment</span>
+            <h3>Direct University Payment</h3>
+            <p>ကျောင်းလခ/registration fee များကို university official bank account သို့သာ direct payment လုပ်ရန်အရေးကြီးကြောင်းရှင်းလင်းပေးသည်။</p>
+          </article>
+          <article class="card">
+            <span class="tag green">Online</span>
+            <h3>Online Study Options</h3>
+            <p>India သို့လာရောက်ရန်မလွယ်ကူသူများအတွက် BBA, BCA, BCom, MBA, MCA စသည့် online study mode များကိုလည်းစဉ်းစားနိုင်သည်။</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft" id="scholarship">
+      <div class="wrap">
+        <div class="clarity">
+          <div>
+            <span class="kicker">Important Clarity</span>
+            <h3>Partial Scholarship ဆိုတာ အလုံးစုံအခမဲ့မဟုတ်ပါ</h3>
+            <p class="lead">
+              Research file တွေထဲကအချက်အလက်အရ scholarship သည် university-linked partial support ဖြစ်ပြီး
+              ကျောင်းသားဖက်မှ registration fee နှင့် tuition balance ကို ပြင်ဆင်ထားရသည်။
+            </p>
+          </div>
+          <ul class="check-list">
+            <li>Scholarship eligibility သည် entrance/scholarship test result နှင့် university policy အပေါ်မူတည်သည်။</li>
+            <li>Hostel/food သို့မဟုတ် accommodation support သည် university package အလိုက်ကွဲပြားနိုင်သည်။</li>
+            <li>Initial registration fee အနေနဲ့ research data တွင် $500 ကိုဖော်ပြထားသည်။</li>
+            <li>Free flight ticket သည် conditions apply ဖြစ်ပြီး deadline/payment compliance လိုအပ်နိုင်သည်။</li>
+            <li>Fees များကို intermediary မဟုတ်ဘဲ university official account သို့သာပေးသွင်းရန်လိုအပ်သည်။</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-deep" id="process">
+      <div class="wrap">
+        <div class="media-split">
+          <div class="photo-stack">
+            <img src="Airport pickup dehradun.jpg" alt="Myanmar students at airport arrival in India">
+            <img src="Joseph.png" alt="Myanmar student representative at Graphic Era University">
+          </div>
+          <div>
+            <div class="section-head">
+              <span class="kicker">How It Works</span>
+              <h2>လျှောက်ထားခြင်းမှ India campus arrival အထိ ၄ ဆင့်</h2>
+              <p>
+                Process ကို ရှင်းရှင်းလင်းလင်းသိထားရင် scholarship, payment, visa, flight timeline တွေကိုပိုမိုစိတ်ချစွာစီမံနိုင်သည်။
+              </p>
+            </div>
+            <div class="steps">
+              <article class="step">
+                <h3>Online Registration</h3>
+                <p>Official application portal မှ personal, academic, course preference data များတင်သွင်းသည်။</p>
+              </article>
+              <article class="step">
+                <h3>Test & Admission</h3>
+                <p>Scholarship/entrance process ပြီးပါက provisional admission letter ရရှိနိုင်သည်။</p>
+              </article>
+              <article class="step">
+                <h3>Fee & Documents</h3>
+                <p>Registration fee, tuition balance, bank receipt, certificates, passport, bank statement များပြင်ဆင်သည်။</p>
+              </article>
+              <article class="step">
+                <h3>Visa & Arrival</h3>
+                <p>Student visa process ပြီးနောက် flight, airport pickup, campus reporting ကိုညှိနှိုင်းသည်။</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="universities">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">University & Fees Explorer</span>
+          <h2>Myanmar students အတွက် research data မှစုစည်းထားသော university options</h2>
+          <p>
+            Fees နှင့် dates များသည် research files ထဲမှ summary ဖြစ်ပြီး intake year, university policy, scholarship result အပေါ်မူတည်၍ပြောင်းလဲနိုင်သည်။
+          </p>
+        </div>
+
+        <div class="table-tools">
+          <input class="search" id="uniSearch" type="search" placeholder="Search university, airport, NAAC..." aria-label="Search universities">
+          <span class="lead">Graphic Era Myanmar special rate included</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>University</th>
+                <th>Recognition</th>
+                <th>First Year Fee</th>
+                <th>Accommodation</th>
+                <th>Deadline</th>
+                <th>Nearest Airport</th>
+              </tr>
+            </thead>
+            <tbody id="uniRows">
+              <tr>
+                <td><strong>NIST University</strong></td>
+                <td><span class="pill">NAAC A</span></td>
+                <td><span class="money">$2,200 USD</span></td>
+                <td>Free accommodation</td>
+                <td>1 June 2026</td>
+                <td>Bhubaneswar (BBI)</td>
+              </tr>
+              <tr>
+                <td><strong>Royal Global University</strong></td>
+                <td><span class="pill">UGC / AIU</span></td>
+                <td><span class="money">$2,200 USD</span><br>Flight included note</td>
+                <td>Free accommodation</td>
+                <td>1 June 2026</td>
+                <td>Guwahati (GAU)</td>
+              </tr>
+              <tr>
+                <td><strong>Gulzar Group of Institutions</strong></td>
+                <td><span class="pill gold">NAAC A+</span></td>
+                <td><span class="money">$2,495 USD</span></td>
+                <td>Free accommodation</td>
+                <td>1 July 2026</td>
+                <td>Chandigarh (IXC)</td>
+              </tr>
+              <tr>
+                <td><strong>SR University</strong></td>
+                <td><span class="pill">NAAC A</span></td>
+                <td><span class="money">$2,350 USD</span></td>
+                <td>Free accommodation</td>
+                <td>1 June 2026</td>
+                <td>Hyderabad (HYD)</td>
+              </tr>
+              <tr>
+                <td><strong>SOA University</strong></td>
+                <td><span class="pill green">NAAC A++</span></td>
+                <td><span class="money">$2,800 USD</span></td>
+                <td>Free accommodation</td>
+                <td>1 July 2026</td>
+                <td>Bhubaneswar (BBI)</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Graphic Era University</strong><br><span class="pill gold">Myanmar Student Special</span></td>
+                <td><span class="pill gold">NAAC A+</span></td>
+                <td><span class="money">$2,310 USD</span><br>+ $250 first-year uniform fee<br><strong>Total: $2,560 USD</strong></td>
+                <td>Free accommodation</td>
+                <td>1 July 2026</td>
+                <td>Dehradun (DED)</td>
+              </tr>
+              <tr>
+                <td><strong>Rungta Skill University</strong></td>
+                <td><span class="pill">NAAC A</span></td>
+                <td><span class="money">$2,475 USD</span></td>
+                <td>Free accommodation</td>
+                <td>1 June 2026</td>
+                <td>Raipur (RPR)</td>
+              </tr>
+              <tr>
+                <td><strong>MATS University</strong></td>
+                <td><span class="pill gold">NAAC A+</span></td>
+                <td>Direct inquiry</td>
+                <td>Available</td>
+                <td>June/July 2026</td>
+                <td>Raipur (RPR)</td>
+              </tr>
+              <tr>
+                <td><strong>Marwadi University</strong></td>
+                <td><span class="pill gold">NAAC A+</span></td>
+                <td>Direct inquiry</td>
+                <td>Available</td>
+                <td>June/July 2026</td>
+                <td>Rajkot (HSR)</td>
+              </tr>
+              <tr>
+                <td><strong>PP Savani University</strong></td>
+                <td><span class="pill gold">NAAC A+</span></td>
+                <td>Direct inquiry</td>
+                <td>Available</td>
+                <td>June/July 2026</td>
+                <td>Surat (STV)</td>
+              </tr>
+              <tr>
+                <td><strong>Desh Bhagat University</strong></td>
+                <td><span class="pill gold">NAAC A+</span></td>
+                <td>Direct inquiry</td>
+                <td>Available</td>
+                <td>June/July 2026</td>
+                <td>Chandigarh / Amloh</td>
+              </tr>
+              <tr>
+                <td><strong>Graphic Era Hill University Bhimtal</strong></td>
+                <td><span class="pill">Accredited</span></td>
+                <td>Direct inquiry</td>
+                <td>Available</td>
+                <td>July 2026</td>
+                <td>Pantnagar / Dehradun</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="wrap">
+        <div class="grid-2">
+          <article class="card">
+            <span class="tag green">Founder</span>
+            <img src="sachin.jpg" alt="Mr. Sachin Shekhar, Founder and CEO of Global Arcus" style="width:96px;height:112px;object-fit:cover;border-radius:8px;margin-bottom:18px;">
+            <h3>Mr. Sachin Shekhar</h3>
+            <p>
+              Founder & CEO အဖြစ် Global Arcus ကိုဦးဆောင်ပြီး international education consulting,
+              scholarships, and African/SAARC student support network တွင် 12+ years experience ရှိသူအဖြစ် research တွင်ဖော်ပြထားသည်။
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">Why India</span>
+            <h3>Affordable, English-medium, globally diverse education</h3>
+            <p>
+              India သည် higher education system ကြီးမားပြီး English medium courses များ၊ IT/engineering/business/medical-related options များ,
+              lower cost structure နှင့် cultural diversity ကြောင့် international students အတွက် practical destination ဖြစ်သည်။
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-deep" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Contact & Brand Motion</span>
+          <h2>တရားဝင် channel မှတစ်ဆင့်စုံစမ်းပြီး payment ကို university account သို့သာလုပ်ပါ</h2>
+          <p>
+            Website source နှင့် research files ထဲမှ public contact details ကိုစုစည်းထားသည်။ Admission/fees တို့ကို confirm လုပ်ပြီးမှ final decision ချပါ။
+          </p>
+        </div>
+
+        <div class="contact-band">
+          <div class="contact-card">
+            <h3>Global Arcus India Headquarters</h3>
+            <p>Images Tower, B-27, Sector-132, Noida, Uttar Pradesh, India-201301</p>
+            <p>Email: support@globalarcus.com</p>
+            <p>Phone: +(91) 9911417444</p>
+            <div class="hero-actions">
+              <a class="cta" href="https://www.globalarcus.com/" target="_blank" rel="noreferrer">Official Website</a>
+              <a class="cta secondary" href="https://www.globalarcus.com/apply-now.aspx" target="_blank" rel="noreferrer">Apply Portal</a>
+            </div>
+          </div>
+          <div class="video-card">
+            <video src="GA Myanmar.mp4" poster="gamm.png" controls preload="metadata" playsinline></video>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© Global Arcus Myanmar presentation website.</span>
+      <span>Built from the provided research HTML, DOCX, logo, and Myanmar student media assets.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const uniSearch = document.getElementById("uniSearch");
+    const uniRows = Array.from(document.querySelectorAll("#uniRows tr"));
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") {
+        navLinks.classList.remove("open");
+      }
+    });
+
+    uniSearch.addEventListener("input", () => {
+      const query = uniSearch.value.trim().toLowerCase();
+      uniRows.forEach((row) => {
+        row.style.display = row.textContent.toLowerCase().includes(query) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

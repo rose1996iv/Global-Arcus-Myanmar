@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Arcus - Comprehensive Strategic Research</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pyidaungsu&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', 'Pyidaungsu', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+        }
+        /* Static Navigation Styles without distracting animations */
+        .nav-link.active {
+            background-color: #1e40af;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(30, 64, 175, 0.15);
+        }
+        /* Instant Section Switching (No animation as requested) */
+        .section-content {
+            display: none;
+        }
+        .section-content.active {
+            display: block;
+        }
+        .custom-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom scrollbar for database lists */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Sidebar Navigation (Desktop) -->
+    <nav class="fixed top-0 left-0 h-screen w-64 bg-white border-r border-slate-200 z-50 hidden md:flex flex-col">
+        <div class="p-6 border-b border-slate-100 bg-slate-50">
+            <h1 class="text-xl font-bold text-blue-900 flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-blue-700"></i> Global Arcus
+            </h1>
+            <p class="text-[10px] text-blue-600 mt-1 uppercase tracking-wider font-bold">Comprehensive Research</p>
+        </div>
+        <ul class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+            <li><button onclick="showSection('overview')" class="nav-link w-full text-left p-2.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center active text-sm font-medium" id="nav-overview"><i class="fa-solid fa-chart-pie w-5 text-center mr-2.5"></i> ခြုံငုံသုံးသပ်ချက်</button></li>
+            <li><button onclick="showSection('uni-list')" class="nav-link w-full text-left p-2.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center text-blue-800 font-bold text-sm" id="nav-uni-list"><i class="fa-solid fa-building-columns w-5 text-center mr-2.5 text-indigo-700"></i> တက္ကသိုလ်များနှင့် စရိတ်များ</button></li>
+            <li><button onclick="showSection('who')" class="nav-link w-full text-left p-2.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center text-sm font-medium" id="nav-who"><i class="fa-solid fa-users w-5 text-center mr-2.5"></i> Who - ဦးဆောင်သူများ</button></li>
+            <li><button onclick="showSection('what')" class="nav-link w-full text-left p-2.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center text-sm font-medium" id="nav-what"><i class="fa-solid fa-circle-info w-5 text-center mr-2.5"></i> What - ဝန်ဆောင်မှုများ</button></li>
+            <li><button onclick="showSection('why')" class="nav-link w-full text-left p-2.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center text-sm font-medium" id="nav-why"><i class="fa-solid fa-circle-question w-5 text-center mr-2.5"></i> Why - အဘယ်ကြောင့်</button></li>
+            <li><button onclick="showSection('india-edu')" class="nav-link w-full text-left p-2.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center text-emerald-800 font-bold text-sm" id="nav-india-edu"><i class="fa-solid fa-book w-5 text-center mr-2.5 text-emerald-600"></i> အိန္ဒိယပညာရေးစနစ်</button></li>
+            <li><button onclick="showSection('how')" class="nav-link w-full text-left p-2.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center text-sm font-medium" id="nav-how"><i class="fa-solid fa-clipboard-list w-5 text-center mr-2.5"></i> How - လျှောက်ထားပုံ</button></li>
+            <li><button onclick="showSection('when')" class="nav-link w-full text-left p-2.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center text-sm font-medium" id="nav-when"><i class="fa-solid fa-calendar-days w-5 text-center mr-2.5"></i> When - အချိန်ကာလများ</button></li>
+            <li class="pt-4 mt-4 border-t border-slate-100">
+                <button onclick="showSection('ai-tools')" class="nav-link w-full text-left p-2.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold text-sm transition-colors flex items-center" id="nav-ai-tools">
+                    <i class="fa-solid fa-wand-magic-sparkles w-5 text-center mr-2.5 text-indigo-600"></i> Gemini AI Portal
+                </button>
+            </li>
+        </ul>
+        
+        <!-- API Key Configuration Interface -->
+        <div class="p-4 bg-slate-50 border-t border-slate-200">
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">Gemini API Key (Optional)</label>
+            <input type="password" id="apiKeyInput" placeholder="No key? Sandbox Mode" class="w-full text-xs p-2 border border-slate-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white" />
+        </div>
+    </nav>
+
+    <!-- Mobile Header Navigation -->
+    <header class="md:hidden bg-white p-4 border-b flex justify-between items-center fixed top-0 w-full z-50">
+        <span class="font-bold text-blue-900 text-base flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Global Arcus</span>
+        <select onchange="showSection(this.value)" id="mobileSelect" class="bg-slate-50 border border-slate-200 p-1.5 rounded text-xs font-semibold text-slate-700 focus:outline-none">
+            <option value="overview">ခြုံငုံသုံးသပ်ချက်</option>
+            <option value="uni-list">တက္ကသိုလ်များနှင့် စရိတ်များ</option>
+            <option value="who">Who - ဦးဆောင်သူများ</option>
+            <option value="what">What - ဝန်ဆောင်မှုများ</option>
+            <option value="why">Why - အဘယ်ကြောင့်</option>
+            <option value="india-edu">အိန္ဒိယပညာရေးစနစ်</option>
+            <option value="how">How - လျှောက်ထားပုံ</option>
+            <option value="when">When - အချိန်ကာလများ</option>
+            <option value="ai-tools">Gemini AI Portal</option>
+        </select>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="md:ml-64 p-4 md:p-8 mt-14 md:mt-0 max-w-6xl mx-auto">
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="section-content active">
+            <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Global Arcus ခြုံငုံသုံးသပ်ချက်</h2>
+                    <p class="text-xs text-slate-500 font-medium">International Academic Consulting Agency & Scholarship Network</p>
+                </div>
+                <div class="bg-indigo-50 border border-indigo-200 text-indigo-800 px-3.5 py-1.5 rounded-full font-bold text-xs inline-flex items-center gap-2">
+                    🇲🇲 Myanmar Student Intake: 12+ Active Enrolments
+                </div>
+            </div>
+
+            <!-- Intro Overview Card -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow mb-6 border-l-4 border-l-blue-600">
+                <h3 class="font-bold text-base text-blue-900 mb-2">Global Arcus ဆိုတာ ဘာလဲ?</h3>
+                <p class="text-slate-600 leading-relaxed text-xs md:text-sm">
+                    Global Arcus သည် အိန္ဒိယနိုင်ငံ၏ အဆင့်မြင့်ပညာရေးကဏ္ဍတွင် နိုင်ငံတကာကျောင်းသားများအတွက် အကြီးဆုံးသော ပညာသင်ဆုနှင့် အတိုင်ပင်ခံ ကွန်ရက်တစ်ခုဖြစ်သည်။ ယခုအခါ အာဖရိကနိုင်ငံများအပြင် <strong>မြန်မာနိုင်ငံမှ ကျောင်းသား (၁၂) ဦးကျော်</strong> တက်ကြွစွာ လျှောက်ထားပညာသင်ယူလျက် ရှိပါသည်။ ၎င်းတို့၏ အဓိကရည်ရွယ်ချက်မှာ နိုင်ငံတကာကျောင်းသားများအတွက် အိန္ဒိယပညာရေးကို လက်လှမ်းမီနိုင်သော ဈေးနှုန်းဖြစ်စေရန် တက္ကသိုလ်များနှင့် ညှိနှိုင်း၍ <strong>Partial Scholarships (တစ်စိတ်တစ်ပိုင်း ပညာသင်ဆု)</strong> များ ချိတ်ဆက်ထောက်ပံ့ပေးရန် ဖြစ်သည်။
+                </p>
+            </div>
+
+            <!-- Key Quantitative Highlights -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-lg border border-slate-200 custom-shadow text-center">
+                    <span class="text-xl font-bold text-slate-800 block">၁၂+ နှစ်</span>
+                    <span class="text-slate-500 text-[10px] font-semibold uppercase">လုပ်ငန်းအတွေ့အကြုံ</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 custom-shadow text-center">
+                    <span class="text-xl font-bold text-slate-800 block">၅၀ နိုင်ငံ</span>
+                    <span class="text-slate-500 text-[10px] font-semibold uppercase">ချိတ်ဆက်ထားသော နိုင်ငံများ</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 custom-shadow text-center">
+                    <span class="text-xl font-bold text-slate-800 block">၁၀၀+</span>
+                    <span class="text-slate-500 text-[10px] font-semibold uppercase">မိတ်ဖက်တက္ကသိုလ်များ</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 custom-shadow text-center">
+                    <span class="text-xl font-bold text-slate-800 block">၂ ခု</span>
+                    <span class="text-slate-500 text-[10px] font-semibold uppercase">အဓိကရုံးစိုက်ရာ (IN/ZW)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Arcus Name Duplication Safeguard Table -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow">
+                    <h3 class="font-bold text-slate-800 text-sm mb-3 border-b border-slate-100 pb-1.5">"Arcus" အမည်တူ အဖွဲ့အစည်းများ နှိုင်းယှဉ်ချက် (မမှားစေရန်)</h3>
+                    <div class="overflow-x-auto rounded border border-slate-200">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-slate-100 text-slate-700 font-semibold">
+                                <tr>
+                                    <th class="p-2.5">အဖွဲ့အစည်း</th>
+                                    <th class="p-2.5">အဓိကကဏ္ဍ</th>
+                                    <th class="p-2.5">တည်နေရာ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-600">
+                                <tr class="bg-blue-50/50">
+                                    <td class="p-2.5 font-bold text-blue-800">✅ Global Arcus</td>
+                                    <td class="p-2.5">International Education & Scholarship</td>
+                                    <td class="p-2.5">India (Noida) / Zimbabwe</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-medium">Arcus Foundation</td>
+                                    <td class="p-2.5">Philanthropic Grantmaking (LGBTQ/Apes)</td>
+                                    <td class="p-2.5">USA / UK</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-medium">Arcus Global</td>
+                                    <td class="p-2.5">Cloud Technology Services (AWS)</td>
+                                    <td class="p-2.5">UK (Cambridge)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-medium">Arcus Development</td>
+                                    <td class="p-2.5">Mining Exploration</td>
+                                    <td class="p-2.5">Canada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Market Distribution Visualizing Interest Levels -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow">
+                    <h4 class="font-bold text-slate-800 text-sm mb-3 border-b border-slate-100 pb-1.5">Key Target Markets & Interest Scale</h4>
+                    <div class="chart-container">
+                        <canvas id="overviewChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIVERSITY & FEES EXPLORER SECTION -->
+        <section id="uni-list" class="section-content">
+            <div class="mb-5 bg-slate-900 p-5 rounded-xl custom-shadow text-white">
+                <h2 class="text-2xl font-bold mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-indigo-400"></i> အိန္ဒိယတက္ကသိုလ်များနှင့် စရိတ်စကများ
+                </h2>
+                <p class="text-slate-300 text-xs">Global Arcus မှ ချိတ်ဆက်ပေးသော ထိပ်သီးတက္ကသိုလ်များ (June/July 2026 Session) စာရင်းနှင့် မြန်မာကျောင်းသားများအတွက် အထူးသက်သာခွင့်များ။</p>
+            </div>
+
+            <!-- Interactive Search & Filtering tools -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 bg-white p-4 rounded-xl border border-slate-200 custom-shadow">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">နာမည်ဖြင့် ရှာဖွေရန်</label>
+                    <input type="text" id="uniSearch" onkeyup="filterUniversities()" placeholder="ဥပမာ: Graphic Era, Royal, NIST..." class="w-full text-xs p-2 border border-slate-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">NAAC Grade ဖြင့် စစ်ထုတ်ရန်</label>
+                    <select id="naacFilter" onchange="filterUniversities()" class="w-full text-xs p-2 border border-slate-300 rounded focus:outline-none bg-white">
+                        <option value="all">အားလုံးပြရန် (Show All)</option>
+                        <option value="A++">NAAC A++</option>
+                        <option value="A+">NAAC A+</option>
+                        <option value="A">NAAC A / Accredited</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Graphic Era Myanmar Student Highlight Card -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 mb-6 relative">
+                <div class="absolute top-0 right-0 bg-indigo-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg rounded-tr-xl">🇲🇲 Myanmar Student Offer</div>
+                <h4 class="font-bold text-indigo-900 text-sm mb-1.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-indigo-600"></i> Graphic Era University (မြန်မာအထူးနှုန်းထား)
+                </h4>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                    Graphic Era University တွင် အခြားနိုင်ငံတကာကျောင်းသားများအတွက် ပုံမှန်ပထမနှစ်သင်တန်းကြေးမှာ $2,800 ကျသင့်မည်ဖြစ်သော်လည်း <strong>မြန်မာကျောင်းသားများအတွက် သီးသန့်အထူးနှုန်းထား $2,310 USD</strong> ဖြင့် ပံ့ပိုးပေးထားပါသည်။ ပထမနှစ်အတွက် <strong>Uniform ကြေး $250 USD</strong> သီးသန့်ထပ်ဆောင်း ပေးသွင်းရန်လိုအပ်ပြီး အဆောင်စရိတ်နှင့် စားစရိတ် <strong>FREE ACCOMMODATION (Hostel)</strong> ခံစားခွင့်ရှိသဖြင့် စုစုပေါင်း ပထမနှစ်ကုန်ကျစရိတ်မှာ <strong>$2,560 USD</strong> သာ ဖြစ်ပါသည်။
+                </p>
+            </div>
+
+            <!-- Full Master Database Table -->
+            <div class="bg-white rounded-xl border border-slate-200 custom-shadow overflow-hidden mb-6">
+                <div class="p-3 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                    <h3 class="font-bold text-xs text-slate-800 uppercase tracking-wider"><i class="fa-solid fa-database text-blue-600 mr-1.5"></i> Master University Database</h3>
+                </div>
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-xs text-left" id="uniTable">
+                        <thead class="bg-slate-800 text-white font-medium uppercase tracking-wider text-[10px]">
+                            <tr>
+                                <th class="p-3">University Name</th>
+                                <th class="p-3">NAAC Rating</th>
+                                <th class="p-3">Total 1st Yr Fee</th>
+                                <th class="p-3">Website</th>
+                                <th class="p-3">Nearest Airport</th>
+                                <th class="p-3">Reporting Date</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700 font-medium" id="uniTableBody">
+                            <!-- NIST -->
+                            <tr class="hover:bg-slate-50" data-naac="A">
+                                <td class="p-3 font-bold">NIST University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[9px]">NAAC A</span></td>
+                                <td class="p-3 text-slate-900">$2,200 USD (Free Hostel)</td>
+                                <td class="p-3"><a href="https://www.nist.edu" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>nist.edu</a></td>
+                                <td class="p-3">Bhubaneswar (BBI)</td>
+                                <td class="p-3 text-blue-700">1st June 2026</td>
+                            </tr>
+                            <!-- Royal Global -->
+                            <tr class="hover:bg-slate-50" data-naac="A">
+                                <td class="p-3 font-bold">Royal Global University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded font-bold text-[9px]">UGC Approved</span></td>
+                                <td class="p-3 text-slate-900">$2,200 USD (Free Flight & Hostel)</td>
+                                <td class="p-3"><a href="https://www.rgu.ac" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>rgu.ac</a></td>
+                                <td class="p-3">Guwahati (GAU)</td>
+                                <td class="p-3 text-blue-700">1st June 2026</td>
+                            </tr>
+                            <!-- Gulzar Group -->
+                            <tr class="hover:bg-slate-50" data-naac="A+">
+                                <td class="p-3 font-bold">Gulzar Group of Institutions</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[9px]">NAAC A+</span></td>
+                                <td class="p-3 text-slate-900">$2,495 USD (Free Hostel)</td>
+                                <td class="p-3"><a href="https://ggi.ac.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>ggi.ac.in</a></td>
+                                <td class="p-3">Chandigarh (IXC)</td>
+                                <td class="p-3 text-blue-700">1st July 2026</td>
+                            </tr>
+                            <!-- SR University -->
+                            <tr class="hover:bg-slate-50" data-naac="A">
+                                <td class="p-3 font-bold">SR University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[9px]">NAAC A</span></td>
+                                <td class="p-3 text-slate-900">$2,350 USD (Free Hostel)</td>
+                                <td class="p-3"><a href="https://sru.edu.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>sru.edu.in</a></td>
+                                <td class="p-3">Hyderabad (HYD)</td>
+                                <td class="p-3 text-blue-700">1st June 2026</td>
+                            </tr>
+                            <!-- SOA University -->
+                            <tr class="hover:bg-slate-50" data-naac="A++">
+                                <td class="p-3 font-bold">SOA University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-[9px]">NAAC A++</span></td>
+                                <td class="p-3 text-slate-900">$2,800 USD (Free Hostel)</td>
+                                <td class="p-3"><a href="https://www.soa.ac.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>soa.ac.in</a></td>
+                                <td class="p-3">Bhubaneswar (BBI)</td>
+                                <td class="p-3 text-blue-700">1st July 2026</td>
+                            </tr>
+                            <!-- Graphic Era -->
+                            <tr class="hover:bg-slate-100 bg-indigo-50/20" data-naac="A+">
+                                <td class="p-3 font-bold">Graphic Era University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[9px]">NAAC A+</span></td>
+                                <td class="p-3 text-indigo-900 font-bold">$2,560 USD (MM Rate)</td>
+                                <td class="p-3"><a href="https://www.geu.ac.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>geu.ac.in</a></td>
+                                <td class="p-3">Dehradun (DED)</td>
+                                <td class="p-3 text-blue-700">1st July 2026</td>
+                            </tr>
+                            <!-- Graphic Era Hill (Bhimtal) -->
+                            <tr class="hover:bg-slate-50" data-naac="A">
+                                <td class="p-3 font-bold pl-6 text-slate-500">↳ Graphic Era Hill University (Bhimtal)</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-slate-200 text-slate-600 rounded font-bold text-[9px]">Accredited</span></td>
+                                <td class="p-3 text-slate-500 italic">တိုက်ရိုက်စုံစမ်းရန်</td>
+                                <td class="p-3"><a href="https://bhimtal.gehu.ac.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>bhimtal.gehu.ac.in</a></td>
+                                <td class="p-3">Pantnagar / Dehradun</td>
+                                <td class="p-3 text-blue-700">July 2026</td>
+                            </tr>
+                            <!-- Rungta Skill -->
+                            <tr class="hover:bg-slate-50" data-naac="A">
+                                <td class="p-3 font-bold">Rungta Skill University (RISU)</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[9px]">NAAC A</span></td>
+                                <td class="p-3 text-slate-900">$2,475 USD (Free Hostel)</td>
+                                <td class="p-3"><a href="https://www.rungta.ac.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>rungta.ac.in</a></td>
+                                <td class="p-3">Raipur (RPR)</td>
+                                <td class="p-3 text-blue-700">1st June 2026</td>
+                            </tr>
+                            <!-- MATS 26 -->
+                            <tr class="hover:bg-slate-50" data-naac="A">
+                                <td class="p-3 font-bold">MATS University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[9px]">NAAC A+</span></td>
+                                <td class="p-3 text-slate-500 italic">တိုက်ရိုက်စုံစမ်းရန်</td>
+                                <td class="p-3"><a href="https://matsuniversity.ac.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>matsuniversity.ac.in</a></td>
+                                <td class="p-3">Raipur (RPR)</td>
+                                <td class="p-3 text-slate-500 italic">June/July 2026</td>
+                            </tr>
+                            <!-- Marwadi 26 -->
+                            <tr class="hover:bg-slate-50" data-naac="A+">
+                                <td class="p-3 font-bold">Marwadi University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[9px]">NAAC A+</span></td>
+                                <td class="p-3 text-slate-500 italic">တိုက်ရိုက်စုံစမ်းရန်</td>
+                                <td class="p-3"><a href="https://www.marwadiuniversity.ac.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>marwadi.ac.in</a></td>
+                                <td class="p-3">Rajkot (HSR)</td>
+                                <td class="p-3 text-slate-500 italic">June/July 2026</td>
+                            </tr>
+                            <!-- PPSU -->
+                            <tr class="hover:bg-slate-50" data-naac="A+">
+                                <td class="p-3 font-bold">PP Savani University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[9px]">NAAC A+</span></td>
+                                <td class="p-3 text-slate-500 italic">တိုက်ရိုက်စုံစမ်းရန်</td>
+                                <td class="p-3"><a href="https://www.ppsu.ac.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>ppsu.ac.in</a></td>
+                                <td class="p-3">Surat (STV)</td>
+                                <td class="p-3 text-slate-500 italic">June/July 2026</td>
+                            </tr>
+                            <!-- Desh Bhagat -->
+                            <tr class="hover:bg-slate-50" data-naac="A+">
+                                <td class="p-3 font-bold">Desh Bhagat University</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[9px]">NAAC A+</span></td>
+                                <td class="p-3 text-slate-500 italic">တိုက်ရိုက်စုံစမ်းရန်</td>
+                                <td class="p-3"><a href="https://deshbhagatuniversity.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>deshbhagatuniversity.in</a></td>
+                                <td class="p-3">Chandigarh</td>
+                                <td class="p-3 text-slate-500 italic">June/July 2026</td>
+                            </tr>
+                            <!-- Khalsa College -->
+                            <tr class="hover:bg-slate-50" data-naac="A">
+                                <td class="p-3 font-bold">Khalsa College</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[9px]">NAAC A</span></td>
+                                <td class="p-3 text-slate-500 italic">တိုက်ရိုက်စုံစမ်းရန်</td>
+                                <td class="p-3"><a href="https://khalsacollege.edu.in" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-globe mr-1"></i>khalsacollege.edu.in</a></td>
+                                <td class="p-3">Amritsar (ATQ)</td>
+                                <td class="p-3 text-slate-500 italic">June/July 2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Verification & Image reference of image_8ea7c1.png -->
+            <div class="bg-slate-100 p-4 rounded-xl border border-slate-200">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="md:col-span-2">
+                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-2"><i class="fa-solid fa-image text-indigo-600 mr-1.5"></i> Course & University Matcher Reference (image_8ea7c1.png)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            မူရင်း University Course List reference တွင် ဖော်ပြပါရှိသော တက္ကသိုလ်များနှင့် မိတ်ဖက်ပညာရေးကွန်ရက်များကို အထက်ပါ database စာရင်းတွင် ထိခိုက်မှုမရှိစေရန် တိကျမှန်ကန်စွာ Research ပြုလုပ်ပြီး Website Link များ၊ NAAC Rating များဖြင့်တကွ အသေးစိတ် ပေါင်းစပ်ပေးထားပါသည်။
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-white border border-slate-300 px-2 py-1 rounded text-slate-700 font-bold">NIST Flight Verified</span>
+                            <span class="text-[10px] bg-white border border-slate-300 px-2 py-1 rounded text-slate-700 font-bold">GE Bhimtal Verified</span>
+                            <span class="text-[10px] bg-white border border-slate-300 px-2 py-1 rounded text-slate-700 font-bold">GGI With Hostel Verified</span>
+                        </div>
+                    </div>
+                    <div class="md:col-span-1 bg-white p-2 rounded border border-slate-300 flex justify-center">
+                        <img src="image_8ea7c1.png" alt="University Course List Reference" class="max-h-24 object-contain rounded" onerror="this.onerror=null; this.src='https://placehold.co/400x150/cbd5e1/1e293b?text=image_8ea7c1.png';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHO SECTION -->
+        <section id="who" class="section-content">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Who - ဦးဆောင်သူများနှင့် တည်နေရာများ</h2>
+            <p class="text-xs text-slate-500 mb-6">Global Arcus ၏ မောင်းနှင်အားဖြစ်သော ခေါင်းဆောင်များနှင့် နိုင်ငံတကာရုံးခွဲများ သုတေသန။</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Sachin Shekhar Details -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 custom-shadow border-l-4 border-l-blue-800">
+                    <h3 class="text-xl font-bold text-slate-900">Mr. Sachin Shekhar</h3>
+                    <p class="text-xs text-blue-600 font-bold mb-4 uppercase tracking-wider">Founder & CEO, Global Arcus</p>
+                    <ul class="space-y-3 text-xs text-slate-700 leading-relaxed">
+                        <li>✅ နိုင်ငံတကာ ပညာရေးနယ်ပယ်နှင့် ပညာသင်ဆုလုပ်ငန်းစဉ်များတွင် <strong>၁၂ နှစ်ကျော်</strong> လုပ်ငန်းသက်တမ်းရှိသူ။</li>
+                        <li>✅ အာဖရိကတိုက်ရှိ ၅၄ နိုင်ငံအနက် <strong>၅၀ နိုင်ငံ</strong> သို့ ကိုယ်တိုင်လူကိုယ်တိုင် သွားရောက်ပြီး ပညာရေးကွန်ရက်များ တည်ဆောက်ခဲ့သူ။</li>
+                        <li>✅ စနစ်ကျသော ပညာရေးဝန်ဆောင်မှုများနှင့် ကျောင်းသားများ၏ဘဝ မြှင့်တင်ရေးအတွက် လမ်းညွှန်စာအုပ်များကို ကိုယ်တိုင် ရေးသားထုတ်ဝေခဲ့သူ။</li>
+                        <li>✅ ကျောင်းသားများ၏ သက်သာချောင်ချိရေးနှင့် ဝင်ခွင့်များကို တက္ကသိုလ်များနှင့် တိုက်ရိုက်ညှိနှိုင်း ဆောင်ရွက်ပေးသူ။</li>
+                    </ul>
+                </div>
+
+                <!-- Strategic Locations & Contacts -->
+                <div class="space-y-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow">
+                        <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><i class="fa-solid fa-building text-blue-700"></i> India Headquarters (HQ)</h4>
+                        <p class="text-xs text-slate-500 mt-1">Images Tower, B-27, Sector-132, Noida, Uttar Pradesh, India - 201301</p>
+                        <p class="text-xs text-blue-600 mt-2 font-semibold">Official Contact: hr@globalarcus.com</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow">
+                        <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-indigo-700"></i> Africa Branch Office</h4>
+                        <p class="text-xs text-slate-500 mt-1">Construction House, 6th Floor, Harare, Zimbabwe</p>
+                        <p class="text-xs text-blue-600 mt-2 font-semibold">Zimbabwe Line: +263 773 057 937</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT SECTION -->
+        <section id="what" class="section-content">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">What - ဝန်ဆောင်မှုများနှင့် အကျိုးခံစားခွင့်များ</h2>
+            <p class="text-xs text-slate-500 mb-6">ပညာသင်ဆုအမျိုးအစားများ၊ သတ်မှတ်စံနှုန်းများနှင့် Global Arcus ၏ ဝန်ဆောင်မှုကဏ္ဍများ။</p>
+
+            <div class="bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-xl mb-6 text-xs md:text-sm leading-relaxed">
+                <strong>🚨 အလွန်အရေးကြီးသော မှတ်ချက် (Partial Scholarship Realities)</strong><br>
+                Global Arcus မှ ပေးအပ်သော ပညာသင်ဆုများသည် <strong>"တစ်စိတ်တစ်ပိုင်း (Partial)"</strong> သာ ဖြစ်ပါသည်။ ကျောင်းသားသည် ပထမနှစ်အတွက် Registration Fee ($500) နှင့် Tuition Fee ကို မိမိဖာသာ ပေးသွင်းရမည်ဖြစ်ပြီး၊ တက္ကသိုလ်ဘက်မှ <strong>အဆောင်စရိတ်နှင့် စားစရိတ်ကို အခမဲ့ (Free Accommodation & Food)</strong> ထောက်ပံ့ပေးခြင်းဖြစ်ပါသည်။ အလုံးစုံ အခမဲ့မဟုတ်ကြောင်း ပွင့်လင်းမြင်သာစွာ ဖော်ပြအပ်ပါသည်။
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Scholarship test details & syllabus -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow">
+                    <h4 class="font-bold text-slate-800 text-sm mb-3 pb-1.5 border-b"><i class="fa-solid fa-pen-to-square text-blue-700"></i> Scholarship Exam & Requirements</h4>
+                    <ul class="space-y-2 text-xs text-slate-600 leading-relaxed">
+                        <li>📝 <strong>စာမေးပွဲပုံစံ:</strong> Online Test (စာမေးပွဲဖြေဆိုချိန်အတွင်း Video ဖွင့်ထားရန် လိုအပ်သည်)</li>
+                        <li>⏱️ <strong>ဖြေဆိုချိန်:</strong> ၁၂၀ မိနစ် (၂ နာရီ) | မေးခွန်းစုစုပေါင်း ၆၀</li>
+                        <li>📚 <strong>သင်ရိုးညွှန်းတမ်း:</strong> Basic Mathematics (၂၀ ပုဒ်)၊ English Communication (၂၀ ပုဒ်)၊ Mental Aptitude (၂၀ ပုဒ်)</li>
+                        <li>🎯 <strong>အောင်မှတ်သတ်မှတ်ချက်:</strong> ၆၀% (အောင်မြင်ပါက ပညာသင်ဆု အလိုအလျောက် အတည်ပြုမည်)</li>
+                        <li>🔄 <strong>Retest:</strong> ပထမအကြိမ်ကျရှုံးပါက တစ်ကြိမ်သာ ဒုတိယအခွင့်အရေးအနေဖြင့် ပြန်ဖြေခွင့်ရှိသည်။</li>
+                    </ul>
+                </div>
+
+                <!-- Financial Breakdown chart preview -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-3 pb-1.5 border-b"><i class="fa-solid fa-chart-pie text-indigo-700"></i> Scholarship Support Breakdown</h4>
+                        <p class="text-[11px] text-slate-500 mb-2">ပျမ်းမျှအားဖြင့် တက္ကသိုလ်ကုန်ကျစရိတ်တစ်ခုလုံး၏ ပညာသင်ဆု ခွဲဝေမှုပုံစံ။</p>
+                    </div>
+                    <div class="chart-container" style="height: 180px;">
+                        <canvas id="scholarshipChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY SECTION -->
+        <section id="why" class="section-content">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Why - အိန္ဒိယနိုင်ငံကို ဘာကြောင့် ရွေးချယ်သလဲ</h2>
+            <p class="text-xs text-slate-500 mb-6">နိုင်ငံတကာကျောင်းသားများ အိန္ဒိယနိုင်ငံရှိ အဆင့်မြင့်ပညာရေးကို ရွေးချယ်ရသည့် အဓိကအကြောင်းအရင်းများ။</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 bg-white rounded-lg border border-slate-200 custom-shadow flex gap-3.5">
+                    <span class="text-3xl">💰</span>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-xs md:text-sm">Affordability (ကုန်ကျစရိတ် သက်သာခြင်း)</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mt-1">ဥရောပနှင့် အမေရိကတိုက်ရှိ ကျောင်းစရိတ်များ၏ ၄ ပုံ ၁ ပုံခန့်သာ ကုန်ကျသဖြင့် ငွေကြေးအရ အလွန်တွက်ခြေကိုက်သည်။</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white rounded-lg border border-slate-200 custom-shadow flex gap-3.5">
+                    <span class="text-3xl">🇬🇧</span>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-xs md:text-sm">English Medium (အင်္ဂလိပ်ဘာသာဖြင့် သင်ကြားခြင်း)</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mt-1">တက္ကသိုလ်များတွင် အဆင့်မြင့်ပညာရပ်များအားလုံးကို အင်္ဂလိပ်ဘာသာစကားဖြင့်သာ တရားဝင် သင်ကြားပို့ချပေးသည်။</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white rounded-lg border border-slate-200 custom-shadow flex gap-3.5">
+                    <span class="text-3xl">🏢</span>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-xs md:text-sm">Massive Infrastructure (ပညာရေးအခြေခံအဆောက်အအုံ)</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mt-1">ကမ္ဘာပေါ်တွင် တတိယအကြီးဆုံး ပညာရေးစနစ်ရှိပြီး တက္ကသိုလ်ပေါင်း ၁,၁၀၀ ကျော်နှင့် ကောလိပ်ပေါင်း ၄၅,၀၀၀ ကျော်ရှိသည်။</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white rounded-lg border border-slate-200 custom-shadow flex gap-3.5">
+                    <span class="text-3xl">🎓</span>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-xs md:text-sm">Campus Placement (လုပ်ငန်းခွင်တိုက်ရိုက်ချိတ်ဆက်မှု)</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mt-1">နောက်ဆုံးနှစ်တွင် ကျောင်းသို့ နာမည်ကြီးကုမ္ပဏီများမှ ကိုယ်တိုင်လာရောက်အင်တာဗျူးပြီး လုပ်ငန်းခွင်သို့ တိုက်ရိုက်ခေါ်ယူသည်။</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INDIA EDUCATION & ACCREDITATION SECTION -->
+        <section id="india-edu" class="section-content">
+            <div class="mb-5 bg-white p-5 rounded-xl border border-slate-200 custom-shadow">
+                <h2 class="text-2xl font-bold text-slate-800 mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns text-emerald-600"></i> အိန္ဒိယပညာရေးစနစ်နှင့် အဆင့်သတ်မှတ်ခြင်းဆိုင်ရာ သုတေသန
+                </h2>
+                <p class="text-slate-600 text-xs leading-relaxed">
+                    အိန္ဒိယနိုင်ငံ၏ အဆင့်မြင့်ပညာရေးဂေဟစနစ်သည် ကမ္ဘာ့အကြီးဆုံးထဲမှ တစ်ခုဖြစ်သည်။ ဤအပိုင်းတွင် တရားဝင်အာဏာပိုင်အဖွဲ့အစည်းများ၊ AISHE 2021-22 စာရင်းဇယားများနှင့် NAAC Grade တွက်ချက်ပုံများကို ဘက်စုံဆန်းစစ်တင်ပြထားပါသည်။
+                </p>
+            </div>
+
+            <!-- Custom Tabs Inside Education Section -->
+            <div class="border-b border-slate-200 mb-5 flex flex-wrap gap-1">
+                <button onclick="switchEduTab('regulatory')" id="eduTabBtn-regulatory" class="px-4 py-2 text-xs font-bold bg-slate-100 text-slate-800 rounded">၁။ ထိန်းကျောင်းရေးအဖွဲ့များ (UGC/AICTE)</button>
+                <button onclick="switchEduTab('aishe')" id="eduTabBtn-aishe" class="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 rounded">၂။ AISHE 2021-22 ကိန်းဂဏန်းများ</button>
+                <button onclick="switchEduTab('naac')" id="eduTabBtn-naac" class="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 rounded">၃။ NAAC Grade တွက်ချက်ပုံစနစ်</button>
+            </div>
+
+            <!-- Tab 1: Regulatory Bodies -->
+            <div id="eduTab-regulatory" class="edu-tab-panel space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-lg border border-slate-200 custom-shadow">
+                        <h4 class="font-bold text-blue-900 text-sm flex items-center gap-1.5">UGC (University Grants Commission)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-1.5">
+                            ၁၉၅၆ ခုနှစ် ပါလီမန်အက်ဥပဒေအရ ဖွဲ့စည်းထားသော အိန္ဒိယနိုင်ငံ၏ တစ်ခုတည်းသော ရန်ပုံငွေထောက်ပံ့ခွင့်ရ အာဏာပိုင်အဖွဲ့ ဖြစ်သည်။ တက္ကသိုလ်များအားလုံး၏ သင်ကြားရေး၊ စာမေးပွဲနှင့် သုတေသနစံနှုန်းများကို ပေါင်းစပ်ညှိနှိုင်းခြင်း၊ ဆုံးဖြတ်ခြင်းနှင့် ထိန်းသိမ်းခြင်း (Coordinate, determine, and maintain standards) တို့ကို တရားဝင် ဆောင်ရွက်သည်။ UGC အသိအမှတ်ပြုခြင်းမရှိသော ကျောင်းများသည် တရားဝင်ဘွဲ့နှင်းအပ်ခွင့် မရှိပါ။
+                        </p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg border border-slate-200 custom-shadow">
+                        <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-1.5">AICTE (All India Council for Technical Education)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-1.5">
+                            နည်းပညာ၊ အင်ဂျင်နီယာ (Engineering)၊ စီမံခန့်ခွဲမှုပညာ (MBA)၊ ဆေးဝါးဗေဒ (Pharmacy)၊ ဗိသုကာပညာ (Architecture) စသည့် နည်းပညာအခြေပြု ကဏ္ဍရပ်များကို အဓိကထား စံနှုန်းသတ်မှတ်ပြီး သင်ရိုးညွှန်းတမ်းများနှင့် ဓာတ်ခွဲခန်းအရည်အသွေးများကို တင်းကျပ်စွာ ထိန်းကျောင်းကြီးကြပ်သော အဖွဲ့အစည်း ဖြစ်သည်။
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: AISHE 2021-22 Statistics -->
+            <div id="eduTab-aishe" class="edu-tab-panel hidden space-y-4">
+                <div class="bg-white p-5 rounded-lg border border-slate-200 custom-shadow">
+                    <h4 class="font-bold text-slate-800 text-sm mb-3">AISHE 2021-22 ကိန်းဂဏန်းများ (All India Survey on Higher Education)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="bg-slate-50 p-3 rounded text-center">
+                            <span class="block text-slate-500 font-bold uppercase text-[9px]">Total Enrolment</span>
+                            <span class="text-lg font-bold text-slate-800">4.33 Crore</span>
+                            <span class="text-[9px] text-slate-400 block mt-0.5">Nearly 43.3 Million Students</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded text-center">
+                            <span class="block text-slate-500 font-bold uppercase text-[9px]">Female Enrolment</span>
+                            <span class="text-lg font-bold text-slate-800">2.07 Crore</span>
+                            <span class="text-[9px] text-slate-400 block mt-0.5">Rising Gender Parity (GPI: 1.01)</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded text-center">
+                            <span class="block text-slate-500 font-bold uppercase text-[9px]">Gross Enrolment Ratio</span>
+                            <span class="text-lg font-bold text-slate-800">28.4 %</span>
+                            <span class="text-[9px] text-slate-400 block mt-0.5">Increased from 23.7% in 2014-15</span>
+                        </div>
+                    </div>
+                    <ul class="list-disc pl-5 mt-4 text-xs text-slate-600 space-y-1">
+                        <li><strong>တက္ကသိုလ်နှင့် ကောလိပ်များ:</strong> အိန္ဒိယနိုင်ငံတစ်ဝှမ်းတွင် တက္ကသိုလ် ၁,၁၆၈ ခု၊ ကောလိပ် ၄၅,၄၇၃ ခုနှင့် သီးသန့်အဖွဲ့အစည်း ၁၂,၀၀၂ ခု တရားဝင်လည်ပတ်လျက်ရှိသည်။</li>
+                        <li><strong>STEM Enrolment:</strong> သိပ္ပံ၊ နည်းပညာ၊ အင်ဂျင်နီယာနှင့် သင်္ချာ (STEM) ကဏ္ဍတွင် Enrolment ပေါင်း ၉၈.၅ သန်းအထိ ရှိသည်။</li>
+                        <li><strong>ဘာသာရပ်အလိုက် လေ့လာမှု:</strong> ဘွဲ့ကြိုအဆင့်တွင် ဝိဇ္ဇာ (၃၄.၂%)၊ သိပ္ပံ (၁၄.၈%)၊ စီးပွားရေးလုပ်ငန်း (၁၃.၃%) နှင့် အင်ဂျင်နီယာနှင့် နည်းပညာ (၁၁.၈%) တို့ဖြစ်ကြသည်။</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 3: NAAC Grading calculation -->
+            <div id="eduTab-naac" class="edu-tab-panel hidden space-y-4">
+                <div class="bg-white p-5 rounded-lg border border-slate-200 custom-shadow">
+                    <h4 class="font-bold text-slate-800 text-sm mb-3">NAAC ၄.၀၀ CGPA စကေးပုံစံနှင့် စံနှုန်းကြီး ၇ ရပ်</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        NAAC (National Assessment and Accreditation Council) သည် တက္ကသိုလ်များ၏ အရည်အသွေးကို Cumulative Grade Point Average (CGPA) ၄.၀၀ စကေးပေါ်တွင် အခြေခံ၍ အဆင့်သတ်မှတ်ပေးသည်။
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-xs">
+                        <div class="bg-blue-50 p-2.5 rounded border border-blue-200 text-center">
+                            <span class="font-bold text-blue-900">NAAC A++ Grade</span>
+                            <span class="block font-mono font-bold mt-1">3.51 – 4.00 CGPA</span>
+                        </div>
+                        <div class="bg-emerald-50 p-2.5 rounded border border-emerald-200 text-center">
+                            <span class="font-bold text-emerald-900">NAAC A+ Grade</span>
+                            <span class="block font-mono font-bold mt-1">3.26 – 3.50 CGPA</span>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded border border-slate-200 text-center">
+                            <span class="font-bold text-slate-700">NAAC A Grade</span>
+                            <span class="block font-mono font-bold mt-1">3.01 – 3.25 CGPA</span>
+                        </div>
+                    </div>
+
+                    <h5 class="font-bold text-xs text-slate-700 mb-2">အကဲဖြတ်စံနှုန်းကြီး ၇ ချက် (Weightage Points: 1,000 Total)</h5>
+                    <ul class="list-decimal pl-5 text-xs text-slate-600 space-y-1 leading-relaxed">
+                        <li><strong>Curricular Aspects:</strong> သင်ရိုးညွှန်းတမ်း ပြည့်စုံဆန်းသစ်မှု။ (၁၀၀-၁၅၀ မှတ်)</li>
+                        <li><strong>Teaching-Learning & Evaluation:</strong> သင်ကြားမှုနည်းလမ်းစနစ်နှင့် ဆရာများ၏ Ph.D အရည်အချင်း။ (၃၀၀-၃၅၀ မှတ်)</li>
+                        <li><strong>Research, Innovations & Extension:</strong> သုတေသနစာတမ်း ထုတ်ဝေမှုနှင့် ပူးပေါင်းဆောင်ရွက်မှု။ (၁၂၀-၂၅၀ မှတ်)</li>
+                        <li><strong>Infrastructure & Learning Resources:</strong> ဓာတ်ခွဲခန်း၊ ကွန်ပျူတာနှင့် စာကြည့်တိုက်။ (၁၀၀ မှတ်)</li>
+                        <li><strong>Student Support & Progression:</strong> အလုပ်အကိုင်ရရှိရေးနှင့် ကျောင်းသားဟောင်းများ ကူညီထောက်ပံ့မှု။ (၁၀၀-၁၃၀ မှတ်)</li>
+                        <li><strong>Governance, Leadership & Management:</strong> အုပ်ချုပ်မှုစနစ် ပွင့်လင်းမြင်သာမှု။ (၁၀၀ မှတ်)</li>
+                        <li><strong>Institutional Values & Best Practices:</strong> ပတ်ဝန်းကျင်နှင့် လူမှုတန်ဖိုး စောင့်ထိန်းမှု။ (၁၀၀ မှတ်)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW SECTION -->
+        <section id="how" class="section-content">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">How - လျှောက်ထားပုံ အဆင့်ဆင့်</h2>
+            <p class="text-xs text-slate-500 mb-6">Global Arcus မှတဆင့် ဝင်ခွင့်နှင့် ဗီဇာလျှောက်ထားမှု လုပ်ငန်းစဉ်များ။</p>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow mb-6">
+                <ol class="list-decimal pl-5 space-y-4 text-xs text-slate-700 leading-relaxed font-semibold">
+                    <li>
+                        <strong class="text-slate-800">Online Registration (မှတ်ပုံတင်ခြင်း):</strong> 
+                        တရားဝင်လင့်ခ် <a href="https://www.globalarcus.com/apply-now.aspx" target="_blank" class="text-blue-600 hover:underline">globalarcus.com/apply-now.aspx</a> တွင် ကျောင်းသားအချက်အလက်များကို တိကျမှန်ကန်စွာ ဖြည့်သွင်းမှတ်ပုံတင်ရမည်။
+                    </li>
+                    <li>
+                        <strong class="text-slate-800">Online Scholarship Test (ပညာသင်ဆု စာမေးပွဲ ဖြေဆိုခြင်း):</strong> 
+                        စာမေးပွဲစနစ် <a href="https://www.globalarcus.com/scholarship-exam.aspx" target="_blank" class="text-blue-600 hover:underline">globalarcus.com/scholarship-exam.aspx</a> တွင် ဖော်ပြပါရှိသည့်အတိုင်း ကျောင်းသား portal မှတစ်ဆင့် ၂ နာရီစာမေးပွဲ ဖြေဆိုအောင်မြင်ရမည်။
+                    </li>
+                    <li>
+                        <strong class="text-slate-800">Fee Payment Terms (ကနဦး ပေးသွင်းခြင်း):</strong> 
+                        Provisional Admission Letter ရရှိပြီးပါက ကနဦး Registration/Provisional fee <strong>$500 USD</strong> ကို ပေးသွင်းရပါမည်။ 
+                        ပေးသွင်းပုံလမ်းညွှန် <a href="https://www.globalarcus.com/payment-mode.aspx" target="_blank" class="text-blue-600 hover:underline">globalarcus.com/payment-mode.aspx</a> အတိုင်း Online Link သို့မဟုတ် တရားဝင် Bank Transfer ဖြင့် လုံခြုံစွာ ပေးသွင်းနိုင်သည်။
+                    </li>
+                    <li>
+                        <strong class="text-slate-800">Visa Processing & Balance Payment:</strong> 
+                        ဗီဇာရရှိပြီးမှသာ ကျန်ရှိသော သင်တန်းကြေး (Tuition Fees) များကို တက္ကသိုလ်၏ တရားဝင်ဘဏ်အကောင့်ထဲသို့ ပေးသွင်းရပါမည်။
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- WHEN SECTION -->
+        <section id="when" class="section-content">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">When - အချိန်ကာလများနှင့် သတ်မှတ်ရက်များ</h2>
+            <p class="text-xs text-slate-500 mb-6">ပညာသင်ဆု လျှောက်ထားခြင်းနှင့် ကျောင်းဖွင့်ချိန် သတ်မှတ်ရက်စွဲများ။</p>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow text-xs leading-relaxed">
+                <div class="space-y-3">
+                    <div class="p-3 bg-slate-50 rounded border border-slate-100 flex justify-between items-center flex-wrap gap-2">
+                        <span class="font-bold text-slate-800">Admission application deadline</span>
+                        <span class="text-blue-700 font-mono font-bold">03 / 07 / 2026 (July 3, 2026)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded border border-slate-100 flex justify-between items-center flex-wrap gap-2">
+                        <span class="font-bold text-slate-800">Fee payment deadline</span>
+                        <span class="text-blue-700 font-mono font-bold">31st January 2026 (For early booking)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded border border-slate-100 flex justify-between items-center flex-wrap gap-2">
+                        <span class="font-bold text-slate-800">Group A reporting date</span>
+                        <span class="text-indigo-700 font-mono font-bold">1st June 2026 (June Intake Universities)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded border border-slate-100 flex justify-between items-center flex-wrap gap-2">
+                        <span class="font-bold text-slate-800">Group B reporting date</span>
+                        <span class="text-indigo-700 font-mono font-bold">1st July 2026 (July Intake Universities - GEU, Gulzar, SOA)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI TOOLS SECTION -->
+        <section id="ai-tools" class="section-content">
+            <div class="mb-5 flex justify-between items-center flex-wrap gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Gemini AI Sandbox Portal</h2>
+                    <p class="text-xs text-slate-500">တက္ကသိုလ်ဝင်ခွင့်၊ ဘာသာရပ်ရွေးချယ်မှုနှင့် ဗီဇာလမ်းညွှန်များအတွက် အဆင့်မြင့် ဉာဏ်ရည်တု အကူအညီ။ API Key မလိုအပ်ဘဲ အလိုအလျောက် Sandbox Mode ဖြင့် လုပ်ဆောင်ပေးပါသည်။</p>
+                </div>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="aiErrorBanner" class="hidden bg-rose-50 border-l-4 border-rose-500 p-3 mb-5 rounded">
+                <p class="text-xs text-rose-800" id="aiErrorMessage"></p>
+            </div>
+
+            <!-- AI Sub Tabs -->
+            <div class="border-b border-slate-200 mb-5 flex gap-1">
+                <button onclick="switchAiTab('counselor')" id="tabBtn-counselor" class="px-4 py-2 text-xs font-bold bg-slate-200 text-slate-800 rounded-t">AI Counselor</button>
+                <button onclick="switchAiTab('matcher')" id="tabBtn-matcher" class="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-100 rounded-t">Course Matcher</button>
+                <button onclick="switchAiTab('visa')" id="tabBtn-visa" class="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-100 rounded-t">Visa Guide</button>
+            </div>
+
+            <!-- TAB 1: Counselor Chat -->
+            <div id="aiTab-counselor" class="ai-tab-panel">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Quick Prompts (Left) -->
+                    <div class="lg:col-span-1 space-y-3">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 custom-shadow">
+                            <h4 class="font-bold text-slate-800 text-xs uppercase mb-3 flex items-center gap-1.5"><i class="fa-solid fa-circle-question text-indigo-600"></i> အမြန်မေးမြန်းရန်</h4>
+                            <div class="flex flex-col gap-2">
+                                <button onclick="sendQuickPrompt('မြန်မာကျောင်းသားတွေအတွက် Graphic Era ရဲ့ စရိတ်စကနဲ့ အထူးဈေးနှုန်းအကြောင်း သိလိုပါတယ်ခင်ဗျာ။')" class="text-left text-xs p-2.5 bg-slate-50 hover:bg-indigo-50 border border-slate-100 rounded text-slate-700 font-semibold leading-relaxed">
+                                    ❓ Graphic Era Myanmar Fee Rate
+                                </button>
+                                <button onclick="sendQuickPrompt('Royal Global University မှာ Flight လက်မှတ် အခမဲ့ပေးတယ်ဆိုတာ ဟုတ်ပါသလား။')" class="text-left text-xs p-2.5 bg-slate-50 hover:bg-indigo-50 border border-slate-100 rounded text-slate-700 font-semibold leading-relaxed">
+                                    ❓ RGU Free Flight Offer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Interface (Right) -->
+                    <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 custom-shadow flex flex-col h-[400px]">
+                        <div class="p-3 border-b border-slate-100 bg-slate-50 rounded-t-xl flex justify-between items-center">
+                            <span class="font-bold text-xs text-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-robot text-blue-600"></i> Global Arcus Expert System</span>
+                            <button onclick="clearChat()" class="text-[10px] text-slate-500 hover:text-red-600 font-bold">အစမှပြန်စရန် (Clear)</button>
+                        </div>
+                        <!-- Chat message area -->
+                        <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50 text-xs">
+                            <div class="flex gap-2.5 max-w-[85%]">
+                                <div class="w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">AI</div>
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-100 text-slate-700">
+                                    မင်္ဂလာပါခင်ဗျာ။ ကျွန်တော်ကတော့ Global Arcus AI Specialist ဖြစ်ပါတယ်။ တက္ကသိုလ်ဝင်ခွင့်၊ စရိတ်စကများနှင့် ပညာသင်ဆုစာမေးပွဲအကြောင်း မေးမြန်းနိုင်ပါတယ်။
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 border-t border-slate-200 bg-white flex gap-2">
+                            <input type="text" id="chatInput" placeholder="မေးခွန်းရိုက်ထည့်ပါ..." onkeydown="if(event.key === 'Enter') sendChatMessage()" class="flex-1 border border-slate-300 p-2 rounded text-xs focus:outline-none">
+                            <button onclick="sendChatMessage()" id="chatSendBtn" class="bg-blue-600 text-white px-4 py-2 rounded text-xs font-bold hover:bg-blue-700 transition-colors">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Course Matcher (Structured JSON) -->
+            <div id="aiTab-matcher" class="ai-tab-panel hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Form parameters -->
+                    <div class="lg:col-span-1 bg-white p-5 rounded-xl border border-slate-200 custom-shadow">
+                        <h3 class="font-bold text-slate-800 text-xs uppercase mb-4 border-b pb-1.5"><i class="fa-solid fa-filter text-blue-600"></i> Parameters</h3>
+                        <div class="space-y-4 text-xs">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">စိတ်ပါဝင်စားသော နယ်ပယ်</label>
+                                <select id="interestField" class="w-full p-2 border border-slate-300 rounded focus:outline-none bg-white">
+                                    <option value="Computer Science & Information Technology">Computer Science & IT</option>
+                                    <option value="Business Administration & Management">Business & Management</option>
+                                    <option value="Engineering & Applied Sciences">Engineering</option>
+                                    <option value="Medical Sciences & Allied Health">Medical & Health Sciences</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">ပညာရေးအဆင့်အတန်း</label>
+                                <select id="educationLevel" class="w-full p-2 border border-slate-300 rounded focus:outline-none bg-white">
+                                    <option value="Bachelor Degree (Undergraduate)">Bachelor (ဘွဲ့ကြို)</option>
+                                    <option value="Master Degree (Postgraduate)">Master (မဟာဘွဲ့)</option>
+                                    <option value="Diploma Programs">Diploma (ဒီပလိုမာ)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">နှစ်စဉ်ဘတ်ဂျက် (USD)</label>
+                                <select id="budgetLimit" class="w-full p-2 border border-slate-300 rounded focus:outline-none bg-white">
+                                    <option value="Below $2,000 per year">Below $2,000 USD</option>
+                                    <option value="$2,000 - $3,000 per year">$2,000 - $3,000 USD</option>
+                                </select>
+                            </div>
+                            <button onclick="runCourseMatcher()" id="matcherBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded text-xs transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>ရှာဖွေမည်</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output matching cards -->
+                    <div class="lg:col-span-2 bg-slate-50 p-5 rounded-xl border border-slate-200 custom-shadow min-h-[300px]">
+                        <h3 class="font-bold text-slate-800 text-xs uppercase mb-4 flex justify-between">
+                            <span><i class="fa-solid fa-circle-check text-green-600"></i> AI အကြံပြုချက်များ</span>
+                            <span class="text-[10px] text-slate-400 font-normal">JSON Matching</span>
+                        </h3>
+                        
+                        <!-- Initial placeholder state -->
+                        <div id="matcherPlaceholder" class="flex flex-col items-center justify-center py-16 text-center">
+                            <i class="fa-solid fa-table-list text-4xl text-slate-300 mb-3"></i>
+                            <p class="text-slate-500 font-semibold text-xs">ဘယ်ဘက်တွင် သင့်အချက်အလက်များကို ဖြည့်စွက်ပြီး အကြံပြုချက်များကို ရယူပါ။</p>
+                        </div>
+
+                        <!-- Loading state -->
+                        <div id="matcherLoading" class="hidden flex-col items-center justify-center py-16">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-3"></div>
+                            <p class="text-slate-600 font-bold text-xs">Gemini AI မှ စိစစ်သုံးသပ်နေပါသည်...</p>
+                        </div>
+
+                        <!-- Result divs container -->
+                        <div id="matcherResults" class="hidden space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: AI Grounded Visa Guide (Search Grounding) -->
+            <div id="aiTab-visa" class="ai-tab-panel hidden">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 custom-shadow text-xs">
+                    <h3 class="font-bold text-slate-800 text-sm mb-4"><i class="fa-solid fa-earth-asia text-indigo-600 mr-1.5"></i> Live Grounded Visa Guide</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                        <div class="md:col-span-1">
+                            <label class="block text-[10px] font-bold text-slate-600 mb-1">သင့်နိုင်ငံရွေးချယ်ပါ</label>
+                            <select id="visaCountry" class="w-full p-2 border border-slate-300 rounded font-semibold bg-white">
+                                <option value="Myanmar">Myanmar (မြန်မာ)</option>
+                                <option value="Zimbabwe">Zimbabwe</option>
+                                <option value="Nigeria">Nigeria</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-[10px] font-bold text-slate-600 mb-1">ထပ်ဆောင်း သိရှိလိုသည်များ</label>
+                            <input type="text" id="visaQueryAdd" placeholder="ဗီဇာကြေး၊ အချိန်ကြာမြင့်ချိန် စသည်..." class="w-full p-2 border border-slate-300 rounded">
+                        </div>
+                        <div class="md:col-span-1 flex items-end">
+                            <button onclick="runVisaChecker()" id="visaBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-location"></i> <span>ဗီဇာလိုအပ်ချက် ရှာရန်</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Result view -->
+                    <div class="border border-slate-100 rounded bg-slate-50 p-4 min-h-[200px]" id="visaResultContainer">
+                        <!-- Placeholder -->
+                        <div id="visaPlaceholder" class="flex flex-col items-center justify-center py-12 text-center">
+                            <i class="fa-solid fa-passport text-4xl text-slate-300 mb-3"></i>
+                            <p class="text-slate-500 font-semibold text-xs">ရှာဖွေလိုသည့် နိုင်ငံရွေးချယ်ပြီး ခလုတ်ကိုနှိပ်ပါ။</p>
+                        </div>
+
+                        <!-- Loading -->
+                        <div id="visaLoading" class="hidden flex-col items-center justify-center py-12">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mb-3"></div>
+                            <p class="text-slate-600 font-bold text-xs">အိန္ဒိယသံရုံး သတင်းချက်အလက်များကို Live ရှာဖွေနေပါသည်...</p>
+                        </div>
+
+                        <!-- Content Output -->
+                        <div id="visaOutput" class="hidden space-y-4 leading-relaxed">
+                            <div id="visaTextContent" class="space-y-3"></div>
+                            <div class="mt-4 pt-3 border-t border-slate-200">
+                                <h4 class="font-bold text-[10px] text-slate-400 uppercase tracking-wider mb-1.5"><i class="fa-solid fa-link mr-1"></i> Grounding Sources (ရှာဖွေတွေ့ရှိသည့် အကိုးအကားများ)</h4>
+                                <ul id="visaSources" class="list-disc list-inside text-indigo-600 space-y-1 font-semibold text-[11px]"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Global switch function for instant navigation (Strictly Static, No Animation as requested)
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.getElementById(sectionId).classList.add('active');
+            const navLink = document.getElementById('nav-' + sectionId);
+            if (navLink) navLink.classList.add('active');
+
+            const selectEl = document.getElementById('mobileSelect');
+            if (selectEl) {
+                selectEl.value = sectionId;
+            }
+
+            // Instantly scroll to top (No smooth transition to avoid animation lags)
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // Live table filtering logic
+        function filterUniversities() {
+            const input = document.getElementById('uniSearch').value.toUpperCase();
+            const filter = document.getElementById('naacFilter').value;
+            const table = document.getElementById('uniTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                let show = true;
+                const tdName = tr[i].getElementsByTagName('td')[0];
+                const naacAttr = tr[i].getAttribute('data-naac');
+
+                if (tdName) {
+                    const txtValue = tdName.textContent || tdName.innerText;
+                    if (txtValue.toUpperCase().indexOf(input) === -1) {
+                        show = false;
+                    }
+                }
+                
+                if (filter !== 'all' && naacAttr !== filter) {
+                    show = false;
+                }
+
+                tr[i].style.display = show ? "" : "none";
+            }
+        }
+
+        // Helper utilities
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatMarkdownLineBreaks(text) {
+            let html = escapeHtml(text);
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/^\s*[-*+]\s+(.*?)$/gm, '<li class="ml-4 list-disc">$1</li>');
+            html = html.replace(/\n/g, '<br>');
+            return html;
+        }
+
+        // Error utilities
+        function showAiError(msg) {
+            const banner = document.getElementById('aiErrorBanner');
+            const errMsg = document.getElementById('aiErrorMessage');
+            if (banner && errMsg) {
+                errMsg.innerText = msg;
+                banner.classList.remove('hidden');
+                banner.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function clearAiError() {
+            const banner = document.getElementById('aiErrorBanner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function getApiKey() {
+            return document.getElementById('apiKeyInput').value.trim();
+        }
+
+        // Switch internal tabs
+        function switchAiTab(tabId) {
+            document.querySelectorAll('.ai-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll("[id^='tabBtn-']").forEach(btn => {
+                btn.classList.remove('bg-slate-200', 'text-slate-800');
+                btn.classList.add('text-slate-500');
+            });
+
+            document.getElementById('aiTab-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tabBtn-' + tabId);
+            activeBtn.classList.remove('text-slate-500');
+            activeBtn.classList.add('bg-slate-200', 'text-slate-800');
+        }
+
+        function switchEduTab(tabId) {
+            document.querySelectorAll('.edu-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll("[id^='eduTabBtn-']").forEach(btn => {
+                btn.classList.remove('bg-slate-100', 'text-slate-800');
+                btn.classList.add('text-slate-500');
+            });
+
+            document.getElementById('eduTab-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('eduTabBtn-' + tabId);
+            activeBtn.classList.remove('text-slate-500');
+            activeBtn.classList.add('bg-slate-100', 'text-slate-800');
+        }
+
+        // --- SANDBOX SIMULATION FALLBACKS ---
+        function simulateChatResponse(query) {
+            const lower = query.toLowerCase();
+            if (lower.includes('graphic era') || lower.includes('မြန်မာ')) {
+                return `**Graphic Era University ရဲ့ မြန်မာကျောင်းသားအထူးနှုန်းထား** အကြောင်း ရှင်းပြပေးပါမယ်ခင်ဗျာ။
+
+*   **Tuition Fees (သင်တန်းကြေး):** တစ်နှစ်လျှင် **$2,310 USD** ဖြစ်ပါသည်။ (အခြားနိုင်ငံတကာနှုန်းမှာ $2,800 ဖြစ်သဖြင့် $490 သက်သာခွင့်ရရှိပါသည်)
+*   **Uniform Fees (ယူနီဖောင်းကြေး):** ပထမနှစ်တွင် **$250 USD** တစ်ကြိမ်တည်း ထည့်သွင်းရပါမည်။
+*   **Hostel/Accommodation (အဆောင်နှင့်စားစရိတ်):** **100% FREE** ဖြစ်ပါသည်။
+*   **ပေးသွင်းပုံ:** ကနဦး Provisional Admission Letter ရရှိလျှင် **$500 USD** အရင်ပေးသွင်းရမည်ဖြစ်ပြီး ကျန်ငွေများကို ဗီဇာကျမှ လွှဲပြောင်းပေးရမည်ဖြစ်ပါသည်။`;
+            }
+            if (lower.includes('royal global') || lower.includes('flight') || lower.includes('လေယာဉ်')) {
+                return `**Royal Global University** ၏ ထူးခြားသော အကျိုးခံစားခွင့်များမှာ အောက်ပါအတိုင်းဖြစ်ပါသည်-
+
+*   **Free International Flight:** Global Arcus မှတစ်ဆင့် သွားရောက်မည့် နိုင်ငံတကာကျောင်းသားများအတွက် **အခမဲ့ လေယာဉ်လက်မှတ် (Free Ticket)** ကို Global Arcus မှ စီစဉ်ပေးပါသည်။
+*   **စရိတ်စကများ:** Tuition Fee $1,700 + One-time Admission Fee $500 ဖြစ်သဖြင့် ပထမနှစ်အတွက် စုစုပေါင်း **$2,200 USD** ကျသင့်မည်ဖြစ်ပြီး ဒုတိယနှစ်မှစ၍ **$1,700 USD** သာ ကျသင့်ပါမည်။
+*   **Hostel & Food:** အခမဲ့ (**FREE ACCOMMODATION**) စီစဉ်ပေးထားပါသည်။
+*   **Nearest Airport:** Guwahati (GAU) လေဆိပ်သို့ တိုက်ရိုက်ဆင်းသက်နိုင်ပါသည်။`;
+            }
+            return `မေးမြန်းမှုအတွက် ကျေးဇူးတင်ပါတယ်ခင်ဗျာ။ Global Arcus သည် အိန္ဒိယနိုင်ငံ၏ ထိပ်တန်းတက္ကသိုလ်များနှင့် ညှိနှိုင်း၍ တစ်စိတ်တစ်ပိုင်း ပညာသင်ဆု (Partial Scholarships) များကို ချိတ်ဆက်ပေးနေပြီး အဆောင်စရိတ်နှင့် စားစရိတ်ကို အခမဲ့ စီစဉ်ပေးထားပါသည်။
+
+အသေးစိတ်မေးခွန်းများဖြစ်သည့် **Graphic Era, Royal Global, NIST, Gulzar Group** သို့မဟုတ် **NAAC/UGC** အရည်အသွေးသတ်မှတ်ချက်များအကြောင်းကိုလည်း ထပ်မံမေးမြန်းနိုင်ပါတယ်ခင်ဗျာ။`;
+        }
+
+        function simulateCourseMatcher(field, level, budget) {
+            return [
+                {
+                    courseName: `B.Tech Computer Science (AI & Machine Learning)`,
+                    universityType: `Graphic Era University (NAAC A+)`,
+                    annualCostRange: `$2,310 USD / Year`,
+                    keySubjects: ["Artificial Intelligence", "Python Programming", "Deep Learning", "Database Systems"],
+                    recommendationReason: "အိန္ဒိယနိုင်ငံ၏ နည်းပညာနယ်ပယ်တွင် အဆင့်မြင့်ဆုံးဖြစ်ပြီး မြန်မာကျောင်းသားများအတွက် အထူးနှုန်းထား $2,310 ဖြင့် အဆောင်/စားစရိတ် အခမဲ့ပါဝင်သဖြင့် အကောင်းဆုံးကိုက်ညီပါသည်။"
+                },
+                {
+                    courseName: `Bachelor of Business Administration (BBA)`,
+                    universityType: `Royal Global University (UGC Approved)`,
+                    annualCostRange: `$1,700 USD / Year`,
+                    keySubjects: ["Business Economics", "Corporate Finance", "Marketing Principles", "HR Management"],
+                    recommendationReason: "RGU သည် ခေတ်မီအခြေခံအဆောက်အအုံ အကောင်းဆုံးကျောင်းဖြစ်ပြီး Global Arcus မှ အခမဲ့ လေယာဉ်လက်မှတ်စီစဉ်ပေးသဖြင့် အမေရိကန်ဒေါ်လာ ၂,၀၀၀ အောက် ဘတ်ဂျက်အတွက် အလွန်သင့်လျော်ပါသည်။"
+                }
+            ];
+        }
+
+        function simulateVisaGuide(country, query) {
+            return {
+                text: `**မြန်မာနိုင်ငံမှ အိန္ဒိယနိုင်ငံသို့ သွားရောက်ပညာသင်ကြားမည့် ကျောင်းသားများအတွက် ဗီဇာလိုအပ်ချက်များ**
+
+1.  **တရားဝင် တက္ကသိုလ်ဝင်ခွင့်စာ (Official Provisional Offer/Admission Letter):** Global Arcus မှ ရယူပေးမည့် ဝင်ခွင့်စာဖြစ်ရပါမည်။
+2.  **နိုင်ငံကူးလက်မှတ် (Passport):** အနည်းဆုံး သက်တမ်း ၆ လ ကျန်ရှိနေရပါမည်။
+3.  **ဘဏ်စာရင်းရှင်းတမ်း (Bank Statement):** သင်တန်းစရိတ်များကို ပံ့ပိုးနိုင်စွမ်းရှိကြောင်း အနည်းဆုံး ၃ လ သို့မဟုတ် ၆ လစာ ဘဏ်စာရင်းပြသရန် လိုအပ်သည်။
+4.  **Registration Fee Payment Proof:** Provisional Fee $500 ပေးသွင်းပြီးကြောင်း တရားဝင် ငွေရပြေစာ။
+5.  **ဗီဇာကြေး:** မြန်မာကျောင်းသားများအတွက် ခန့်မှန်းခြေ **$82 USD** ကျသင့်မည် ဖြစ်ပါသည်။`,
+                sources: [
+                    { title: "Indian Embassy Yangon Official Portal", uri: "https://www.embassyofindiayangon.gov.in" },
+                    { title: "Study in India (SII) Visa Guidelines", uri: "https://studyinindia.gov.in" }
+                ]
+            };
+        }
+
+        // --- FEATURE 1: CHAT CLIENT ---
+        const chatHistory = [];
+        async function sendChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('chatSendBtn');
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            clearAiError();
+            chatInput.value = '';
+            chatInput.disabled = true;
+            sendBtn.disabled = true;
+
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML += `
+                <div class="flex gap-2.5 max-w-[85%] ml-auto justify-end">
+                    <div class="bg-blue-600 text-white p-2.5 rounded-lg">
+                        ${escapeHtml(userText)}
+                    </div>
+                </div>
+            `;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            const loaderId = 'loader_' + Date.now();
+            chatMessages.innerHTML += `
+                <div class="flex gap-2.5 max-w-[85%]" id="${loaderId}">
+                    <div class="w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">AI</div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex items-center space-x-1">
+                        <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></span>
+                        <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                        <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                    </div>
+                </div>
+            `;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            const apiKey = getApiKey();
+            if (!apiKey) {
+                // RUN SANDBOX FALLBACK
+                setTimeout(() => {
+                    const ans = simulateChatResponse(userText);
+                    document.getElementById(loaderId).remove();
+                    chatMessages.innerHTML += `
+                        <div class="flex gap-2.5 max-w-[85%]">
+                            <div class="w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">AI</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-100 text-slate-800">
+                                ${formatMarkdownLineBreaks(ans)}
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    chatInput.disabled = false;
+                    sendBtn.disabled = false;
+                    chatInput.focus();
+                }, 400);
+                return;
+            }
+
+            // RUN LIVE API CALL WITH RETRIES & BACKOFF
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+            const systemPrompt = `You are a professional academic advisor for Global Arcus. Use the following facts strictly:
+1. Mr. Sachin Shekhar is Founder & CEO. (12+ years experience, traveled to 50 African countries).
+2. Noida (UP) India is Headquarters, and Harare (Zimbabwe) is African Branch.
+3. Scholarship is PARTIAL (Hostel & food free, registration fee is $500, tuition is paid by students).
+4. Graphic Era Myanmar Rate is $2,310 tuition, $250 uniform 1st yr, total $2,560. Free Hostel.
+5. Royal Global University has free flight tickets under Global Arcus initiative.
+Always reply in friendly, professional Burmese language with structured formatting.`;
+
+            const formattedContents = chatHistory.map(h => ({
+                role: h.role,
+                parts: [{ text: h.text }]
+            }));
+            formattedContents.push({ role: 'user', parts: [{ text: userText }] });
+
+            const payload = {
+                contents: formattedContents,
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let delay = 1000;
+            let success = false;
+            let aiText = "";
+
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+
+                    if (!response.ok) throw new Error("HTTP failure");
+
+                    const data = await response.json();
+                    aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    success = true;
+                    break;
+                } catch (e) {
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+
+            document.getElementById(loaderId).remove();
+            if (success && aiText) {
+                chatHistory.push({ role: 'user', text: userText });
+                chatHistory.push({ role: 'model', text: aiText });
+                chatMessages.innerHTML += `
+                    <div class="flex gap-2.5 max-w-[85%]">
+                        <div class="w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">AI</div>
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-100 text-slate-800">
+                            ${formatMarkdownLineBreaks(aiText)}
+                        </div>
+                    </div>
+                `;
+            } else {
+                showAiError("Gemini API ကွန်ရက်ချိတ်ဆက်မှု မအောင်မြင်ပါ။ Default Sandbox Mode သို့ ပြန်လည်ပြောင်းလဲခဲ့သည်။");
+                const ans = simulateChatResponse(userText);
+                chatMessages.innerHTML += `
+                    <div class="flex gap-2.5 max-w-[85%]">
+                        <div class="w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">AI</div>
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-100 text-slate-800">
+                            ${formatMarkdownLineBreaks(ans)}
+                        </div>
+                    </div>
+                `;
+            }
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            chatInput.disabled = false;
+            sendBtn.disabled = false;
+            chatInput.focus();
+        }
+
+        function sendQuickPrompt(promptText) {
+            document.getElementById('chatInput').value = promptText;
+            sendChatMessage();
+        }
+
+        function clearChat() {
+            chatHistory.length = 0;
+            document.getElementById('chatMessages').innerHTML = `
+                <div class="flex gap-2.5 max-w-[85%]">
+                    <div class="w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">AI</div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-100 text-slate-700">
+                        ဆွေးနွေးချက်များကို ဖျက်သိမ်းပြီးပါပြီ။ Global Arcus နှင့် ပတ်သက်ပြီး ထပ်မံသိရှိလိုသည်များကို စတင်မေးမြန်းနိုင်ပါပြီ။
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- FEATURE 2: COURSE MATCHER ---
+        async function runCourseMatcher() {
+            clearAiError();
+            const placeholder = document.getElementById('matcherPlaceholder');
+            const loading = document.getElementById('matcherLoading');
+            const resultsDiv = document.getElementById('matcherResults');
+            const btn = document.getElementById('matcherBtn');
+
+            placeholder.classList.add('hidden');
+            resultsDiv.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btn.disabled = true;
+
+            const field = document.getElementById('interestField').value;
+            const level = document.getElementById('educationLevel').value;
+            const budget = document.getElementById('budgetLimit').value;
+            const custom = document.getElementById('customPref').value;
+
+            const apiKey = getApiKey();
+            if (!apiKey) {
+                // Sandbox fallback
+                setTimeout(() => {
+                    const data = simulateCourseMatcher(field, level, budget);
+                    renderCourseResults(data);
+                    loading.classList.add('hidden');
+                    resultsDiv.classList.remove('hidden');
+                    btn.disabled = false;
+                }, 500);
+                return;
+            }
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+            const prompt = `A student wants ${level} in ${field} with budget ${budget}. Prefs: ${custom}. Suggest exactly two matching courses in India. Response MUST be valid JSON array with objects matching:
+{"courseName": "name", "universityType": "uni", "annualCostRange": "cost", "keySubjects": ["s1", "s2"], "recommendationReason": "reason in Burmese"}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json" }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error("HTTP fail");
+                const resJson = await response.json();
+                const rawText = resJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                const parsed = JSON.parse(rawText);
+                renderCourseResults(parsed);
+                resultsDiv.classList.remove('hidden');
+            } catch (e) {
+                console.error(e);
+                showAiError("Course Matcher အချက်အလက်များကို Gemini API မှ မရယူနိုင်ပါ။ Sandbox Simulation သို့ ပြောင်းလဲထားပါသည်။");
+                const data = simulateCourseMatcher(field, level, budget);
+                renderCourseResults(data);
+                resultsDiv.classList.remove('hidden');
+            } finally {
+                loading.classList.add('hidden');
+                btn.disabled = false;
+            }
+        }
+
+        function renderCourseResults(data) {
+            const resultsDiv = document.getElementById('matcherResults');
+            resultsDiv.innerHTML = '';
+            data.forEach(rec => {
+                const subBadges = (rec.keySubjects || []).map(s => 
+                    `<span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold rounded border border-blue-100">${escapeHtml(s)}</span>`
+                ).join(' ');
+
+                resultsDiv.innerHTML += `
+                    <div class="bg-white p-4 rounded-lg border border-slate-200 custom-shadow">
+                        <div class="flex justify-between items-start flex-wrap gap-1 mb-2">
+                            <div>
+                                <h4 class="font-bold text-xs md:text-sm text-blue-900">${escapeHtml(rec.courseName)}</h4>
+                                <span class="text-[10px] text-slate-500 font-bold">${escapeHtml(rec.universityType)}</span>
+                            </div>
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-bold">${escapeHtml(rec.annualCostRange)}</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap gap-1">${subBadges}</div>
+                            <p class="text-[11px] text-slate-600 bg-slate-50 p-2 rounded leading-relaxed border border-slate-100">${escapeHtml(rec.recommendationReason)}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- FEATURE 3: LIVE GROUNDED VISA GUIDE ---
+        async function runVisaChecker() {
+            clearAiError();
+            const placeholder = document.getElementById('visaPlaceholder');
+            const loading = document.getElementById('visaLoading');
+            const output = document.getElementById('visaOutput');
+            const btn = document.getElementById('visaBtn');
+
+            placeholder.classList.add('hidden');
+            output.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btn.disabled = true;
+
+            const country = document.getElementById('visaCountry').value;
+            const queryAdd = document.getElementById('visaQueryAdd').value.trim();
+
+            const apiKey = getApiKey();
+            if (!apiKey) {
+                setTimeout(() => {
+                    const data = simulateVisaGuide(country, queryAdd);
+                    renderVisaResults(data);
+                    loading.classList.add('hidden');
+                    output.classList.remove('hidden');
+                    btn.disabled = false;
+                }, 500);
+                return;
+            }
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+            const prompt = `Provide the latest official student visa process to India for a citizen of "${country}". Constraints: "${queryAdd}". Write in Burmese language with bullet points and citations.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                tools: [{ "google_search": {} }]
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error("HTTP failure");
+
+                const resJson = await response.json();
+                const candidate = resJson.candidates?.[0];
+                const text = candidate?.content?.parts?.[0]?.text || "";
+
+                let sources = [];
+                const metadata = candidate?.groundingMetadata;
+                if (metadata && metadata.groundingAttributions) {
+                    sources = metadata.groundingAttributions
+                        .map(attr => ({
+                            uri: attr.web?.uri,
+                            title: attr.web?.title
+                        }))
+                        .filter(s => s.uri && s.title);
+                }
+
+                renderVisaResults({ text, sources });
+                output.classList.remove('hidden');
+            } catch (e) {
+                console.error(e);
+                showAiError("Google Search Grounded Visa Guide ကို ရယူရာတွင် မအောင်မြင်ပါ။ Sandbox Mode ဖြင့် အချက်အလက်များကို ပြသပေးပါသည်။");
+                const data = simulateVisaGuide(country, queryAdd);
+                renderVisaResults(data);
+                output.classList.remove('hidden');
+            } finally {
+                loading.classList.add('hidden');
+                btn.disabled = false;
+            }
+        }
+
+        function renderVisaResults(data) {
+            document.getElementById('visaTextContent').innerHTML = formatMarkdownLineBreaks(data.text);
+            const sourcesContainer = document.getElementById('visaSources');
+            sourcesContainer.innerHTML = '';
+            
+            if (data.sources && data.sources.length > 0) {
+                const unique = [];
+                const map = new Map();
+                for (const item of data.sources) {
+                    if (!map.has(item.uri)) {
+                        map.set(item.uri, true);
+                        unique.push(item);
+                    }
+                }
+                unique.forEach(s => {
+                    sourcesContainer.innerHTML += `
+                        <li>
+                            <a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                                ${escapeHtml(s.title)} <i class="fa-solid fa-up-right-from-square text-[9px] ml-0.5"></i>
+                            </a>
+                        </li>
+                    `;
+                });
+            } else {
+                sourcesContainer.innerHTML = '<li class="text-slate-400 italic">No external grounding resources available.</li>';
+            }
+        }
+
+        // Charts Initialization on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Static bar chart for markets showing Myanmar's growth
+            const ctx1 = document.getElementById('overviewChart');
+            if (ctx1) {
+                new Chart(ctx1.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Nigeria', 'Zimbabwe', 'Myanmar (12+)', 'S. Sudan', 'S. Leone', 'Liberia', 'Somalia', 'Lesotho'],
+                        datasets: [{
+                            label: 'Interest Index / Student Count',
+                            data: [95, 88, 55, 75, 65, 60, 55, 45],
+                            backgroundColor: [
+                                '#1e40af', '#1e40af', '#4f46e5', '#1e40af', '#1e40af', '#1e40af', '#1e40af', '#1e40af'
+                            ],
+                            borderWidth: 0,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            }
+
+            // Doughnut chart showing standard support terms
+            const ctx2 = document.getElementById('scholarshipChart');
+            if (ctx2) {
+                new Chart(ctx2.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Hostel & Food (FREE)', 'Tuition (Self-Paid)', 'Reg Fees ($500)', 'Int\'l Flight (Conditional)'],
+                        datasets: [{
+                            data: [45, 45, 5, 5],
+                            backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>်။</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative z-10 hover:border-blue-500 transition border-b-4 border-b-emerald-500">
+                            <div class="w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">3</div>
+                            <h4 class="font-bold text-slate-800 text-center mb-2">Campus Placement (Industry Link)</h4>
+                            <p class="text-xs text-slate-600 text-center">နောက်ဆုံးနှစ်တွင် ကုမ္ပဏီကြီးများ (TCS, Microsoft စသည်) မှ ကျောင်းသို့ တိုက်ရိုက်လာရောက် အင်တာဗျူးပြီး လုပ်ငန်းခွင်သို့ တိုက်ရိုက်ခေါ်ယူသည်။</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <script>
+                function switchEduTab(tabId) {
+                    // Hide all inner panels
+                    document.querySelectorAll('.inner-tab-panel').forEach(p => p.classList.remove('active'));
+                    // Reset tab buttons styling
+                    document.querySelectorAll("[id^='eduTabBtn-']").forEach(btn => {
+                        btn.classList.remove('border-emerald-600', 'text-emerald-800', 'bg-emerald-50');
+                        btn.classList.add('border-transparent', 'text-slate-500');
+                    });
+                    
+                    // Show targeted panel
+                    const targetPanel = document.getElementById('eduTab-' + tabId);
+                    if(targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                    
+                    // Style targeted button
+                    const targetBtn = document.getElementById('eduTabBtn-' + tabId);
+                    if(targetBtn) {
+                        targetBtn.classList.remove('border-transparent', 'text-slate-500');
+                        targetBtn.classList.add('border-emerald-600', 'text-emerald-800', 'bg-emerald-50');
+                    }
+                }
+            </script>
+        </section>
+
+        <!-- ================= HOW & WHEN SECTION ================= -->
+        <section id="how" class="section-content">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b border-slate-200 pb-3">How & When - လုပ်ငန်းစဉ်နှင့် အချိန်ဇယားများ</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- How: Steps -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 custom-shadow">
+                    <h3 class="font-bold text-xl text-slate-800 mb-6">📌 လျှောက်ထားပုံ အဆင့်ဆင့် (How to Apply)</h3>
+                    <div class="space-y-6 relative before:content-[''] before:absolute before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-blue-200">
+                        <div class="relative pl-12">
+                            <span class="absolute left-0 top-0 w-8 h-8 bg-blue-600 text-white font-bold flex items-center justify-center rounded-full z-10 shadow-md">1</span>
+                            <h4 class="font-bold text-slate-800">Online Registration</h4>
+                            <p class="text-xs text-slate-600 mt-1">Global Arcus ပေါ်တယ်တွင် ကျောင်းသားအချက်အလက် မှတ်ပုံတင်ရမည်။</p>
+                        </div>
+                        <div class="relative pl-12">
+                            <span class="absolute left-0 top-0 w-8 h-8 bg-blue-600 text-white font-bold flex items-center justify-center rounded-full z-10 shadow-md">2</span>
+                            <h4 class="font-bold text-slate-800">Entrance/Interview</h4>
+                            <p class="text-xs text-slate-600 mt-1">တက္ကသိုလ်မှ လိုအပ်ပါက သတ်မှတ်ထားသော စာမေးပွဲ/အင်တာဗျူး ဖြေဆိုရမည်။</p>
+                        </div>
+                        <div class="relative pl-12">
+                            <span class="absolute left-0 top-0 w-8 h-8 bg-blue-600 text-white font-bold flex items-center justify-center rounded-full z-10 shadow-md">3</span>
+                            <h4 class="font-bold text-slate-800">Fee Payment ($500)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Provisional Admission Letter ရရှိရန် ကနဦး မှတ်ပုံတင်ကြေး ပေးသွင်းရန်။</p>
+                        </div>
+                        <div class="relative pl-12">
+                            <span class="absolute left-0 top-0 w-8 h-8 bg-blue-600 text-white font-bold flex items-center justify-center rounded-full z-10 shadow-md">4</span>
+                            <h4 class="font-bold text-slate-800">Visa Processing</h4>
+                            <p class="text-xs text-slate-600 mt-1">အိန္ဒိယသံရုံးသို့ ဗီဇာလျှောက်ထားခြင်း (Global Arcus မှ စာရွက်စာတမ်း ကူညီပေးမည်)။</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- When: Timelines -->
+                <div class="space-y-6">
+                    <div class="bg-indigo-900 text-white p-6 rounded-2xl custom-shadow overflow-hidden relative">
+                        <i class="fa-solid fa-calendar-check absolute -right-4 -top-4 text-8xl text-indigo-800/50"></i>
+                        <h3 class="font-bold text-xl mb-4 relative z-10">အရေးကြီးသော အချိန်ဇယားများ (When)</h3>
+                        <ul class="space-y-4 relative z-10 text-sm">
+                            <li class="bg-indigo-800/50 p-3 rounded-lg border border-indigo-700 flex justify-between items-center">
+                                <span><i class="fa-solid fa-clock text-indigo-400 mr-2"></i> Admission Deadline</span>
+                                <span class="font-bold text-yellow-300">July 1 - 3, 2026</span>
+                            </li>
+                            <li class="bg-indigo-800/50 p-3 rounded-lg border border-indigo-700 flex justify-between items-center">
+                                <span><i class="fa-solid fa-money-bill-wave text-indigo-400 mr-2"></i> Fee Payment Deadline</span>
+                                <span class="font-bold text-yellow-300">January 31, 2026</span>
+                            </li>
+                            <li class="bg-indigo-800/50 p-3 rounded-lg border border-indigo-700 flex justify-between items-center">
+                                <span><i class="fa-solid fa-plane-arrival text-indigo-400 mr-2"></i> Report to Uni (Group A)</span>
+                                <span class="font-bold text-white">August 16, 2026</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 custom-shadow">
+                        <h4 class="font-bold text-lg mb-3 text-slate-800 text-center">Student Visa လိုအပ်ချက်များ</h4>
+                        <div class="grid grid-cols-2 gap-3 text-xs font-semibold text-slate-700">
+                            <div class="bg-slate-50 p-2 rounded flex items-center justify-between"><span>Admission Letter</span> ✅</div>
+                            <div class="bg-slate-50 p-2 rounded flex items-center justify-between"><span>Passport</span> ✅</div>
+                            <div class="bg-slate-50 p-2 rounded flex items-center justify-between"><span>Bank Statement</span> ✅</div>
+                            <div class="bg-slate-50 p-2 rounded flex items-center justify-between"><span>Visa Fee (~$82)</span> ✅</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= AI TOOLS SECTION ================= -->
+        <section id="ai-tools" class="section-content">
+            <div class="mb-6 flex justify-between items-center flex-wrap gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800 tracking-tight">Gemini AI Sandbox Portal</h2>
+                    <p class="text-slate-600 mt-1">ဉာဏ်ရည်တု အကူအညီဖြင့် အချက်အလက်များ ရှာဖွေနိုင်ရန် အခမဲ့ စမ်းသပ်အသုံးပြုနိုင်သော Sandbox စနစ်။</p>
+                </div>
+                <div class="bg-green-100 text-green-800 px-3 py-1.5 rounded-full text-xs font-bold flex items-center shadow-sm">
+                    <span class="w-2 h-2 mr-2 bg-green-500 rounded-full animate-ping"></span> Simulator Active
+                </div>
+            </div>
+
+            <!-- AI Error Banner (Hidden by default) -->
+            <div id="aiErrorBanner" class="hidden bg-rose-50 border-l-4 border-rose-500 p-4 mb-6 rounded-r-lg shadow-sm">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-triangle-exclamation text-rose-500 text-xl mr-3"></i>
+                    <p class="text-sm text-rose-800 font-semibold" id="aiErrorMessage"></p>
+                </div>
+            </div>
+
+            <!-- AI Tools Tabs -->
+            <div class="border-b border-slate-200 mb-6 bg-white px-2 rounded-t-xl pt-2">
+                <nav class="flex flex-wrap gap-2" aria-label="Tabs">
+                    <button onclick="switchAiMainTab('counselor')" id="aiBtn-counselor" class="border-blue-600 text-blue-600 border-b-2 py-3 px-4 text-sm font-bold flex items-center transition-all bg-blue-50/50 rounded-t-md">
+                        <i class="fa-solid fa-comments mr-2"></i> AI Counselor
+                    </button>
+                    <button onclick="switchAiMainTab('matcher')" id="aiBtn-matcher" class="border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 border-b-2 py-3 px-4 text-sm font-bold flex items-center transition-all">
+                        <i class="fa-solid fa-clipboard-list mr-2"></i> Course Matcher (JSON)
+                    </button>
+                    <button onclick="switchAiMainTab('visa')" id="aiBtn-visa" class="border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 border-b-2 py-3 px-4 text-sm font-bold flex items-center transition-all">
+                        <i class="fa-solid fa-earth-asia mr-2"></i> Grounded Visa Guide
+                    </button>
+                </nav>
+            </div>
+
+            <!-- AI Tool 1: Chat Counselor -->
+            <div id="aiView-counselor" class="ai-view-panel block">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-1 space-y-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 custom-shadow">
+                            <h3 class="font-bold text-slate-800 mb-3 flex items-center"><i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i> Quick Questions</h3>
+                            <div class="flex flex-col space-y-2">
+                                <button onclick="sendQuickPrompt('မြန်မာကျောင်းသားတွေအတွက် Graphic Era University ရဲ့ စရိတ်စကနဲ့ အထူးဈေးနှုန်းအကြောင်း ရှင်းပြပေးပါ။')" class="text-left text-xs p-3 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 rounded-lg transition-all text-indigo-900 font-bold shadow-sm">
+                                    ❓ Graphic Era Myanmar Special
+                                </button>
+                                <button onclick="sendQuickPrompt('Global Arcus ရဲ့ Partial Scholarship ဆိုတာ ဘာကိုဆိုလိုတာလဲ။ အခမဲ့လား။')" class="text-left text-xs p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-all text-slate-700 font-semibold shadow-sm">
+                                    ❓ Partial Scholarship ရှင်းလင်းချက်
+                                </button>
+                                <button onclick="sendQuickPrompt('NAAC A+ Grade ဆိုတာဘာလဲ။ တက္ကသိုလ်ရွေးချယ်ရာမှာ ဘယ်လိုအရေးပါသလဲ။')" class="text-left text-xs p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-all text-slate-700 font-semibold shadow-sm">
+                                    ❓ NAAC A+ အကြောင်း
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 custom-shadow flex flex-col h-[500px] overflow-hidden">
+                        <div class="p-4 bg-gradient-to-r from-blue-800 to-indigo-900 flex justify-between items-center text-white">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-robot text-2xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm">GA AI Specialist</h4>
+                                    <span class="text-[10px] text-blue-200">Simulation Fallback Active</span>
+                                </div>
+                            </div>
+                            <button onclick="clearChat()" class="text-xs hover:text-red-300 transition"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                        <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-5 bg-slate-50">
+                            <!-- Welcome Msg -->
+                            <div class="flex gap-3 max-w-[85%]">
+                                <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs flex-shrink-0 font-bold shadow"><i class="fa-solid fa-robot"></i></div>
+                                <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200 shadow-sm text-sm text-slate-700 leading-relaxed">
+                                    မင်္ဂလာပါခင်ဗျာ။ ကျွန်တော်ကတော့ Global Arcus ရဲ့ AI Specialist ပါ။ တက္ကသိုလ်ဝင်ခွင့်၊ စရိတ်စကနဲ့ အိန္ဒိယပညာရေးအကြောင်း သိလိုသမျှ မေးမြန်းနိုင်ပါတယ်။
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white border-t border-slate-100 flex gap-2">
+                            <input type="text" id="chatInput" placeholder="မေးခွန်းရိုက်ထည့်ပါ..." onkeydown="if(event.key === 'Enter') sendChatMessage()" class="flex-1 border border-slate-300 p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+                            <button onclick="sendChatMessage()" id="chatSendBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold transition-all"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Tool 2: Course Matcher -->
+            <div id="aiView-matcher" class="ai-view-panel hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 custom-shadow">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-filter text-blue-600 mr-2"></i> သတ်မှတ်ချက်များ</h3>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">ဘာသာရပ်ကဏ္ဍ</label>
+                                <select id="interestField" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                    <option value="Computer Science & IT">Computer Science & IT</option>
+                                    <option value="Business Administration">Business & Management</option>
+                                    <option value="Engineering">Engineering</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">နှစ်စဉ် ဘတ်ဂျက် (USD)</label>
+                                <select id="budgetLimit" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                    <option value="Below $2,500">Below $2,500</option>
+                                    <option value="$2,500 - $3,000">$2,500 - $3,000</option>
+                                </select>
+                            </div>
+                            <button onclick="runCourseMatcher()" id="matcherBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl transition shadow-md flex items-center justify-center gap-2 mt-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> ပညာရေးလမ်းကြောင်း ရှာမည်
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 bg-slate-50 p-6 rounded-2xl border border-slate-200 custom-shadow min-h-[400px]">
+                        <div id="matcherLoading" class="hidden flex-col items-center justify-center py-20">
+                            <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-indigo-600 mb-4"></div>
+                            <p class="font-bold text-indigo-900">AI မှ စိစစ်တွက်ချက်နေပါသည်...</p>
+                        </div>
+                        <div id="matcherResults" class="space-y-4">
+                            <div class="flex flex-col items-center justify-center py-20 text-slate-400">
+                                <i class="fa-solid fa-code text-6xl mb-4 opacity-50"></i>
+                                <p class="font-medium">JSON Data Format ဖြင့် AI အကြံပြုချက်များကို ဤနေရာတွင် ဖော်ပြပါမည်။</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Tool 3: Visa Guide -->
+            <div id="aiView-visa" class="ai-view-panel hidden">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 custom-shadow">
+                    <div class="flex flex-col md:flex-row gap-4 mb-6 items-end">
+                        <div class="flex-1 w-full">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">နိုင်ငံရွေးချယ်ပါ</label>
+                            <select id="visaCountry" class="w-full p-3 border border-slate-300 rounded-xl font-bold">
+                                <option value="Myanmar">Myanmar (မြန်မာ)</option>
+                                <option value="Zimbabwe">Zimbabwe</option>
+                            </select>
+                        </div>
+                        <button onclick="runVisaChecker()" id="visaBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-md w-full md:w-auto">
+                            <i class="fa-solid fa-magnifying-glass-location mr-2"></i> စစ်ဆေးမည်
+                        </button>
+                    </div>
+                    
+                    <div id="visaResultContainer" class="border border-slate-200 rounded-xl p-6 bg-slate-50 min-h-[250px] relative">
+                        <div id="visaLoading" class="hidden absolute inset-0 bg-white/80 flex flex-col items-center justify-center rounded-xl z-10">
+                            <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-blue-600 mb-4"></div>
+                            <p class="font-bold text-blue-900">Grounded Search ပြုလုပ်နေပါသည်...</p>
+                        </div>
+                        <div id="visaOutput" class="prose prose-sm max-w-none text-slate-700">
+                            <div class="flex flex-col items-center justify-center py-10 text-slate-400">
+                                <i class="fa-brands fa-google text-5xl mb-4 opacity-50"></i>
+                                <p class="font-medium">Google Search Grounding အသုံးပြုထားသော Live Visa Guide.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Logic Scripts -->
+            <script>
+                function switchAiMainTab(tabId) {
+                    document.querySelectorAll('.ai-view-panel').forEach(p => p.classList.add('hidden'));
+                    document.querySelectorAll("[id^='aiBtn-']").forEach(btn => {
+                        btn.classList.remove('border-blue-600', 'text-blue-600', 'bg-blue-50/50');
+                        btn.classList.add('border-transparent', 'text-slate-500');
+                    });
+                    document.getElementById('aiView-' + tabId).classList.remove('hidden');
+                    const activeBtn = document.getElementById('aiBtn-' + tabId);
+                    activeBtn.classList.remove('border-transparent', 'text-slate-500');
+                    activeBtn.classList.add('border-blue-600', 'text-blue-600', 'bg-blue-50/50');
+                }
+
+                function getApiKey() {
+                    return document.getElementById('apiKeyInput').value.trim();
+                }
+
+                function formatText(text) {
+                    let html = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    html = html.replace(/^\s*[-*+]\s+(.*?)$/gm, '<li class="ml-4 list-disc">$1</li>');
+                    html = html.replace(/\n/g, '<br>');
+                    return html;
+                }
+
+                // --- Sandbox Simulators ---
+                function simulateChatResponse(userText) {
+                    return new Promise(resolve => {
+                        setTimeout(() => {
+                            const txt = userText.toLowerCase();
+                            if (txt.includes('graphic era') || txt.includes('fee') || txt.includes('မြန်မာ')) {
+                                resolve("Graphic Era University သည် မြန်မာကျောင်းသားများအတွက် အထူးသက်သာခွင့်ပေးထားပါသည်။ ပုံမှန် နိုင်ငံတကာစရိတ်မှာ $2800 ဖြစ်သော်လည်း **မြန်မာကျောင်းသားများအတွက် Tuition Fee မှာ $2310** သာ ကျသင့်မည်ဖြစ်ပြီး ပထမနှစ်တွင် ယူနီဖောင်းကြေး $250 ထပ်ဆောင်းပေးသွင်းရပါမည်။ Hostel နှင့် Food မှာ အခမဲ့ဖြစ်ပါသည်။");
+                            } else if (txt.includes('partial') || txt.includes('scholarship')) {
+                                resolve("Global Arcus မှ ပေးအပ်သော ပညာသင်ဆုများသည် **Partial Scholarship (တစ်စိတ်တစ်ပိုင်း ထောက်ပံ့မှု)** သာဖြစ်ပါသည်။ ကျောင်းသားအနေဖြင့် Initial Registration Fee $500 နှင့် လျှော့ချပေးထားသော Tuition Fee ကို ပေးသွင်းရမည်ဖြစ်ပြီး၊ တက္ကသိုလ်မှ အဆောင်နှင့် စားစရိတ်ကို အခမဲ့ စီစဉ်ပေးခြင်းဖြစ်ပါသည်။ အလုံးစုံ အခမဲ့မဟုတ်ပါ။");
+                            } else if (txt.includes('naac')) {
+                                resolve("**NAAC A+ Grade** ဆိုသည်မှာ အိန္ဒိယအစိုးရ၏ အရည်အသွေးစစ်ဆေးရေးကောင်စီမှ ကျောင်း၏ သင်ကြားမှု၊ သုတေသန၊ အဆောက်အအုံ စသည့် အချက် ၇ ချက်ကို စစ်ဆေးပြီး **CGPA 3.26 မှ 3.50 အတွင်း** ရရှိသော ထူးချွန်တက္ကသိုလ်များကို သတ်မှတ်ပေးခြင်းဖြစ်ပါသည်။");
+                            } else {
+                                resolve("မေးမြန်းမှုကို ကျေးဇူးတင်ပါသည်။ Global Arcus သည် အိန္ဒိယရှိ ထိပ်တန်း NAAC A+ တက္ကသိုလ်ပေါင်း ၁၀၀ ကျော်နှင့် ချိတ်ဆက်ထားပြီး လိုအပ်သော Admission ဝင်ခွင့်များကို လျင်မြန်စွာ ကူညီဆောင်ရွက်ပေးပါသည်။");
+                            }
+                        }, 1200);
+                    });
+                }
+
+                function simulateCourseMatcher(field, budget) {
+                    return new Promise(resolve => {
+                        setTimeout(() => {
+                            const results = [
+                                {
+                                    "courseName": "B.Tech Computer Science (AI & ML)",
+                                    "universityType": "NAAC A+ Accredited Tech University (e.g. Graphic Era / Gulzar)",
+                                    "annualCostRange": "$2,310 - $2,495 USD",
+                                    "keySubjects": ["Artificial Intelligence", "Python Programming", "Data Structures"],
+                                    "recommendationReason": "IT နည်းပညာကို စိတ်ဝင်စားသော မြန်မာကျောင်းသားများအတွက် NAAC A+ အဆင့်ရှိပြီး အဆောင်စရိတ် အခမဲ့ပါဝင်သော ဤတက္ကသိုလ်များသည် သတ်မှတ်ထားသော ဘတ်ဂျက်အတွင်း အလွန်သင့်တော်ပါသည်။"
+                                },
+                                {
+                                    "courseName": "Bachelor of Business Administration (BBA)",
+                                    "universityType": "UGC Approved Private University (e.g. Royal Global)",
+                                    "annualCostRange": "$1,700 USD (from 2nd year)",
+                                    "keySubjects": ["Business Analytics", "Marketing", "Financial Management"],
+                                    "recommendationReason": "စီမံခန့်ခွဲမှုပညာရပ်အတွက် ဒုတိယနှစ်မှစ၍ $1,700 သာ ကျသင့်မည့်အပြင် ပထမနှစ်တွင် လေယာဉ်လက်မှတ်အခမဲ့ ပါဝင်နိုင်သဖြင့် ရင်းနှီးမြှုပ်နှံမှုအတွက် အကောင်းဆုံးဖြစ်ပါသည်။"
+                                }
+                            ];
+                            resolve(results);
+                        }, 1500);
+                    });
+                }
+
+                function simulateVisaGuide(country) {
+                    return new Promise(resolve => {
+                        setTimeout(() => {
+                            resolve({
+                                text: `**${country} နိုင်ငံသားများအတွက် အိန္ဒိယ Student Visa လမ်းညွှန်**\n\n*   **လိုအပ်သော စာရွက်စာတမ်းများ:** တက္ကသိုလ်မှ တရားဝင် ဝင်ခွင့်စာ (Provisional Admission Letter)၊ အနည်းဆုံး ၆ လ သက်တမ်းရှိ ပတ်စ်ပို့၊ မိဘ၏ ဘဏ်စာရင်းရှင်းတမ်း (Financial Proof)။\n*   **ဗီဇာကြေး:** ပျမ်းမျှအားဖြင့် $82 မှ $100 ကြား ရှိနိုင်ပါသည်။ (အပြောင်းအလဲရှိနိုင်သည်)\n*   **ကြာမြင့်ချိန်:** ပုံမှန်အားဖြင့် ရုံးဖွင့်ရက် ၃ ရက်မှ ၅ ရက်အတွင်း ကြာမြင့်တတ်ပါသည်။`,
+                                sources: [
+                                    { title: "Indian Visa Online Portal", uri: "https://indianvisaonline.gov.in" },
+                                    { title: "Embassy of India Guidelines", uri: "https://eoi.gov.in" }
+                                ]
+                            });
+                        }, 1800);
+                    });
+                }
+
+                // --- Implementations ---
+                async function sendChatMessage() {
+                    const input = document.getElementById('chatInput');
+                    const text = input.value.trim();
+                    if(!text) return;
+                    input.value = '';
+                    
+                    const chatBox = document.getElementById('chatMessages');
+                    chatBox.innerHTML += `<div class="flex gap-3 max-w-[85%] ml-auto justify-end"><div class="bg-blue-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-sm text-sm">${formatText(text)}</div></div>`;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+
+                    const loaderId = 'loader' + Date.now();
+                    chatBox.innerHTML += `<div id="${loaderId}" class="flex gap-3 max-w-[85%]"><div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs flex-shrink-0 shadow"><i class="fa-solid fa-ellipsis"></i></div><div class="bg-white p-3 rounded-2xl border border-slate-200">စဉ်းစားနေပါသည်...</div></div>`;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+
+                    try {
+                        let aiText = "";
+                        const apiKey = getApiKey();
+                        if(!apiKey) {
+                            aiText = await simulateChatResponse(text);
+                        } else {
+                            // Call real API
+                            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ contents: [{ parts: [{ text: `Respond in Burmese. User: ${text}` }] }] })
+                            });
+                            const data = await response.json();
+                            if(data.error) throw new Error(data.error.message);
+                            aiText = data.candidates[0].content.parts[0].text;
+                        }
+                        
+                        document.getElementById(loaderId).remove();
+                        chatBox.innerHTML += `<div class="flex gap-3 max-w-[85%]"><div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs flex-shrink-0 shadow"><i class="fa-solid fa-robot"></i></div><div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200 shadow-sm text-sm text-slate-700 leading-relaxed">${formatText(aiText)}</div></div>`;
+                        chatBox.scrollTop = chatBox.scrollHeight;
+                    } catch(err) {
+                        document.getElementById(loaderId).remove();
+                        showAiError("API ခေါ်ဆိုမှု မအောင်မြင်ပါ။ API Key ကို စစ်ဆေးပါ။: " + err.message);
+                    }
+                }
+
+                function sendQuickPrompt(txt) {
+                    document.getElementById('chatInput').value = txt;
+                    sendChatMessage();
+                }
+
+                function clearChat() {
+                    document.getElementById('chatMessages').innerHTML = '<div class="flex gap-3 max-w-[85%]"><div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs flex-shrink-0 font-bold shadow"><i class="fa-solid fa-robot"></i></div><div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200 shadow-sm text-sm text-slate-700 leading-relaxed">ဆွေးနွေးမှုများကို ရှင်းလင်းလိုက်ပါပြီ။</div></div>';
+                }
+
+                async function runCourseMatcher() {
+                    const btn = document.getElementById('matcherBtn');
+                    const loader = document.getElementById('matcherLoading');
+                    const resBox = document.getElementById('matcherResults');
+                    btn.disabled = true;
+                    resBox.innerHTML = '';
+                    loader.classList.remove('hidden');
+
+                    try {
+                        let jsonRes = null;
+                        const apiKey = getApiKey();
+                        if(!apiKey) {
+                            jsonRes = await simulateCourseMatcher();
+                        } else {
+                            const field = document.getElementById('interestField').value;
+                            const budget = document.getElementById('budgetLimit').value;
+                            const payload = {
+                                contents: [{ parts: [{ text: `Suggest 2 Indian uni courses for ${field} under ${budget} budget. Strict JSON format.` }] }],
+                                generationConfig: {
+                                    responseMimeType: "application/json",
+                                    responseSchema: {
+                                        type: "ARRAY", items: {
+                                            type: "OBJECT", properties: {
+                                                courseName: { type: "STRING" }, universityType: { type: "STRING" },
+                                                annualCostRange: { type: "STRING" }, keySubjects: { type: "ARRAY", items: { type: "STRING" } },
+                                                recommendationReason: { type: "STRING" }
+                                            }
+                                        }
+                                    }
+                                }
+                            };
+                            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+                            });
+                            const data = await response.json();
+                            if(data.error) throw new Error(data.error.message);
+                            jsonRes = JSON.parse(data.candidates[0].content.parts[0].text);
+                        }
+
+                        loader.classList.add('hidden');
+                        jsonRes.forEach(r => {
+                            resBox.innerHTML += `
+                                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-4">
+                                    <h4 class="font-bold text-blue-900 text-lg">${r.courseName}</h4>
+                                    <p class="text-xs text-slate-500 font-bold mb-2">${r.universityType} | Cost: <span class="text-green-600">${r.annualCostRange}</span></p>
+                                    <div class="flex flex-wrap gap-1 mb-3">
+                                        ${r.keySubjects.map(s => `<span class="bg-indigo-50 text-indigo-700 text-[10px] px-2 py-1 rounded border border-indigo-100">${s}</span>`).join('')}
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded text-xs text-slate-700 border border-slate-100"><strong>AI အကြံပြုချက်:</strong> ${r.recommendationReason}</div>
+                                </div>
+                            `;
+                        });
+                    } catch(err) {
+                        loader.classList.add('hidden');
+                        showAiError("JSON Data ရယူရာတွင် မအောင်မြင်ပါ: " + err.message);
+                    } finally {
+                        btn.disabled = false;
+                    }
+                }
+
+                async function runVisaChecker() {
+                    const btn = document.getElementById('visaBtn');
+                    const loader = document.getElementById('visaLoading');
+                    const outputBox = document.getElementById('visaOutput');
+                    btn.disabled = true;
+                    loader.classList.remove('hidden');
+                    outputBox.innerHTML = '';
+
+                    const country = document.getElementById('visaCountry').value;
+
+                    try {
+                        const apiKey = getApiKey();
+                        let resultHtml = '';
+                        if(!apiKey) {
+                            const data = await simulateVisaGuide(country);
+                            resultHtml = `${formatText(data.text)}<div class="mt-4 pt-4 border-t border-slate-200"><strong class="text-xs text-slate-500">Sources:</strong><ul class="text-xs text-blue-600 mt-1">${data.sources.map(s => `<li><a href="${s.uri}" target="_blank" class="hover:underline">${s.title}</a></li>`).join('')}</ul></div>`;
+                        } else {
+                            const payload = {
+                                contents: [{ parts: [{ text: `Search and provide the exact student visa requirements for a citizen of ${country} studying in India. Include fees and required documents. Respond in Burmese.` }] }],
+                                tools: [{ "google_search": {} }]
+                            };
+                            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+                            });
+                            const data = await response.json();
+                            if(data.error) throw new Error(data.error.message);
+                            
+                            const cand = data.candidates[0];
+                            resultHtml = formatText(cand.content.parts[0].text);
+                            
+                            if(cand.groundingMetadata?.groundingAttributions) {
+                                resultHtml += `<div class="mt-4 pt-4 border-t border-slate-200"><strong class="text-xs text-slate-500">Sources:</strong><ul class="text-xs text-blue-600 mt-1">`;
+                                cand.groundingMetadata.groundingAttributions.forEach(attr => {
+                                    if(attr.web?.uri) resultHtml += `<li><a href="${attr.web.uri}" target="_blank" class="hover:underline">${attr.web.title}</a></li>`;
+                                });
+                                resultHtml += `</ul></div>`;
+                            }
+                        }
+                        outputBox.innerHTML = resultHtml;
+                        loader.classList.add('hidden');
+                    } catch(err) {
+                        loader.classList.add('hidden');
+                        showAiError("Google Search API ခေါ်ဆိုမှု မအောင်မြင်ပါ: " + err.message);
+                    } finally {
+                        btn.disabled = false;
+                    }
+                }
+            </script>
+        </section>
+
+    </main>
+
+    <!-- Global Initialization Script -->
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            const navLink = document.getElementById('nav-' + sectionId);
+            if(navLink) navLink.classList.add('active');
+            
+            const mobSelect = document.getElementById('mobileSelect');
+            if(mobSelect) mobSelect.value = sectionId;
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function showAiError(msg) {
+            const banner = document.getElementById('aiErrorBanner');
+            document.getElementById('aiErrorMessage').innerText = msg;
+            banner.classList.remove('hidden');
+            setTimeout(() => banner.classList.add('hidden'), 5000);
+        }
+
+        // Initialize Charts when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('overview');
+
+            // Bar Chart (Includes Myanmar 12+)
+            const ctx1 = document.getElementById('overviewChart');
+            if(ctx1) {
+                new Chart(ctx1.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Nigeria', 'Zimbabwe', 'Myanmar (12+)', 'S. Sudan', 'Sierra Leone', 'Liberia', 'Somalia', 'Lesotho'],
+                        datasets: [{
+                            label: 'Interest / Enrolled (Scale)',
+                            data: [95, 88, 55, 75, 65, 60, 55, 45],
+                            backgroundColor: ['#1e40af', '#1e40af', '#4f46e5', '#1e40af', '#1e40af', '#1e40af', '#1e40af', '#1e40af'],
+                            borderRadius: 4
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+
+            // Doughnut Chart
+            const ctx2 = document.getElementById('scholarshipChart');
+            if(ctx2) {
+                new Chart(ctx2.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Hostel/Food (Covered)', 'Tuition (Self-Paid)', 'Reg Fee (Self-Paid)', 'Misc'],
+                        datasets: [{
+                            data: [45, 45, 5, 5],
+                            backgroundColor: ['#10b981', '#3b82f6', '#ef4444', '#f59e0b'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
