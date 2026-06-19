@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Global Arcus Study in India Myanmar webinar presentation with Indian education system, scholarships, university list, process, timeline, and source references.">
+  <title>Global Arcus Myanmar Webinar Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #dce5ef;
+      --paper: #ffffff;
+      --soft: #f5f8fc;
+      --deep: #09233f;
+      --blue: #0879d8;
+      --cyan: #10a9d7;
+      --green: #0d8b68;
+      --gold: #d99913;
+      --red: #c9483e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans Myanmar", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 284px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+    }
+
+    .brand-panel {
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #ffffff 0%, #edf8ff 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(8, 121, 216, 0.2);
+      background: #fff;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.2;
+      font-weight: 900;
+      color: var(--deep);
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .progress-wrap {
+      margin-top: 18px;
+      height: 8px;
+      border-radius: 999px;
+      background: #dbeaf7;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transition: width 0.25s ease;
+    }
+
+    .nav-list {
+      padding: 16px;
+      display: grid;
+      gap: 7px;
+      overflow-y: auto;
+    }
+
+    .nav-link {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #465366;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .nav-link i {
+      color: #7a8aa0;
+    }
+
+    .nav-link:hover {
+      background: #eef7ff;
+      color: var(--deep);
+    }
+
+    .nav-link.active {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(8, 121, 216, 0.22);
+    }
+
+    .nav-link.active i {
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      padding: 12px;
+    }
+
+    .mobile-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slide-select {
+      flex: 1;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 10px;
+      background: #fff;
+      color: var(--deep);
+      font-weight: 800;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 28px;
+    }
+
+    .slide {
+      display: none;
+      min-height: calc(100vh - 56px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 18px 55px rgba(9, 35, 63, 0.08);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideIn 0.32s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-inner {
+      padding: 44px;
+    }
+
+    .slide-hero {
+      position: relative;
+      min-height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(330px, 0.8fr);
+      gap: 34px;
+      align-items: stretch;
+      background: var(--deep);
+      color: #fff;
+    }
+
+    .hero-copy {
+      padding: 58px 0 42px 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.04);
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--deep), rgba(9, 35, 63, 0.34));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .hero-title {
+      margin: 18px 0 16px;
+      font-size: 4rem;
+      line-height: 1.03;
+      font-weight: 900;
+      letter-spacing: 0;
+      max-width: 850px;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 760px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .hero-badges span,
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: #eaf6ff;
+      color: #075985;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .hero-badges span {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .slide-kicker {
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .slide-title {
+      margin: 8px 0 12px;
+      font-size: 2.6rem;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: 0;
+      color: var(--deep);
+    }
+
+    .slide-lead {
+      margin: 0;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.75;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(9, 35, 63, 0.05);
+    }
+
+    .soft-card {
+      background: #f7fbff;
+    }
+
+    .deep-card {
+      background: var(--deep);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .card h3 {
+      margin: 0 0 9px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--deep);
+    }
+
+    .deep-card h3 {
+      color: #fff;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .deep-card p,
+    .deep-card li {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 2.15rem;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--deep);
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      display: inline-grid;
+      place-items: center;
+      background: #e8f5ff;
+      color: var(--blue);
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .warning {
+      border: 1px solid rgba(217, 153, 19, 0.38);
+      background: #fff8e7;
+      border-left: 6px solid var(--gold);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .warning h3 {
+      color: #7a4f00;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      background: #fff;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: inline-grid;
+      place-items: center;
+      min-width: 40px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--deep);
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .chart-panel {
+      min-height: 340px;
+      position: relative;
+    }
+
+    .chart-panel canvas {
+      width: 100% !important;
+      height: 320px !important;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .media-tile {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      min-height: 290px;
+      background: #eef3f8;
+    }
+
+    .media-tile img,
+    .media-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .table-tools {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin: 22px 0 14px;
+    }
+
+    .search-input {
+      width: min(420px, 100%);
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 14px;
+      color: var(--deep);
+      background: #fff;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef6ff;
+      color: #243349;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    tbody tr:hover {
+      background: #f8fbff;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: #eaf6ff;
+      color: #075985;
+      font-weight: 900;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .pill.gold {
+      background: #fff3d4;
+      color: #845600;
+    }
+
+    .pill.green {
+      background: #e4f7ef;
+      color: #087052;
+    }
+
+    .pill.red {
+      background: #ffebe8;
+      color: #a1342b;
+    }
+
+    .highlight-row {
+      background: #eef7ff;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .source-list a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .slide-controls {
+      position: fixed;
+      right: 28px;
+      bottom: 24px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 16px 42px rgba(9, 35, 63, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .control-btn {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--deep);
+      color: #fff;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .control-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .slide-count {
+      min-width: 76px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--deep);
+      font-size: 0.85rem;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .sidebar,
+      .mobile-topbar,
+      .slide-controls {
+        display: none !important;
+      }
+
+      .app-shell {
+        display: block;
+      }
+
+      .main {
+        padding: 0;
+      }
+
+      .slide {
+        display: block !important;
+        min-height: auto;
+        page-break-after: always;
+        border: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .app-shell {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-topbar {
+        display: block;
+      }
+
+      .main {
+        padding: 16px;
+      }
+
+      .slide {
+        min-height: calc(100vh - 86px);
+      }
+
+      .slide-hero {
+        min-height: calc(100vh - 86px);
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 40px;
+      }
+
+      .hero-media {
+        min-height: 280px;
+      }
+
+      .hero-media::after {
+        background: linear-gradient(180deg, var(--deep), rgba(9, 35, 63, 0.24));
+      }
+
+      .grid-3,
+      .grid-4,
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .main {
+        padding: 10px;
+      }
+
+      .slide-inner {
+        padding: 26px 18px;
+      }
+
+      .hero-copy {
+        padding: 30px 20px;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+      }
+
+      .slide-title {
+        font-size: 1.85rem;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .table-tools {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .slide-controls {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <div class="mobile-row">
+      <select class="slide-select" id="mobileSlideSelect" aria-label="Choose presentation section"></select>
+      <button class="control-btn" type="button" onclick="goToSlide(currentSlide - 1)" aria-label="Previous slide"><i class="fa-solid fa-arrow-left"></i></button>
+      <button class="control-btn" type="button" onclick="goToSlide(currentSlide + 1)" aria-label="Next slide"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-panel">
+        <div class="brand">
+          <img src="Logo.png" alt="Global Arcus Study in India logo">
+          <div>
+            <h1>Global Arcus Myanmar</h1>
+            <p>Webinar Presentation</p>
+          </div>
+        </div>
+        <div class="progress-wrap" aria-label="Presentation progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+      <nav class="nav-list" id="slideNav" aria-label="Presentation navigation"></nav>
+      <div class="sidebar-footer">
+        <strong>Tip:</strong> Keyboard arrows work. Press <strong>F</strong> for fullscreen.
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="slide active" data-title="Cover" data-icon="fa-house">
+        <div class="slide-hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> Study in India pathway for Myanmar students</span>
+            <h1 class="hero-title">Global Arcus Webinar Presentation</h1>
+            <p class="hero-lead">
+              အိန္ဒိယနိုင်ငံ၏ higher education system, Global Arcus scholarship pathway, university options,
+              visa/payment process နှင့် Myanmar students support ကို webinar အတွက် section-by-section ပြည့်စုံစွာတင်ပြရန်ဖန်တီးထားသော presentation ဖြစ်သည်။
+            </p>
+            <div class="hero-badges">
+              <span><i class="fa-solid fa-circle-check"></i> Research-based</span>
+              <span><i class="fa-solid fa-building-columns"></i> Indian education system</span>
+              <span><i class="fa-solid fa-plane-arrival"></i> Arrival support</span>
+              <span><i class="fa-solid fa-list-check"></i> Scholarship clarity</span>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="Airport pickup delhi.jpg" alt="Myanmar students arriving at airport in India">
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Agenda" data-icon="fa-list-check">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Webinar Flow</span>
+            <h2 class="slide-title">မိနစ် ၃၀ မှ ၄၅ မိနစ်အတွက် webinar presentation roadmap</h2>
+            <p class="slide-lead">
+              Audience ကို brand awareness မှ decision-ready checklist အထိ ဆွဲခေါ်နိုင်အောင် logical flow အဖြစ်စီထားသည်။
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="card soft-card">
+              <span class="icon-badge"><i class="fa-solid fa-compass"></i></span>
+              <h3>၁။ Global Arcus ဆိုတာဘာလဲ</h3>
+              <p>Mission, services, international student support, Myanmar context နှင့် official claims များ။</p>
+            </article>
+            <article class="card soft-card">
+              <span class="icon-badge"><i class="fa-solid fa-building-columns"></i></span>
+              <h3>၂။ Indian Educational System</h3>
+              <p>AISHE scale, UGC/AICTE/NAAC/NIRF quality framework, NEP pathway, international student fit။</p>
+            </article>
+            <article class="card soft-card">
+              <span class="icon-badge"><i class="fa-solid fa-award"></i></span>
+              <h3>၃။ Scholarship Reality</h3>
+              <p>Partial scholarship, exam, eligibility, registration/tuition responsibility, direct payment warning။</p>
+            </article>
+            <article class="card soft-card">
+              <span class="icon-badge"><i class="fa-solid fa-school"></i></span>
+              <h3>၄။ University List</h3>
+              <p>Research files ထဲက university, fee, accreditation, airport, deadline data များကို explorer အဖြစ်တင်ပြ။</p>
+            </article>
+            <article class="card soft-card">
+              <span class="icon-badge"><i class="fa-solid fa-route"></i></span>
+              <h3>၅။ Application Process</h3>
+              <p>Online apply, exam, admission, fee, visa, travel, campus reporting timeline။</p>
+            </article>
+            <article class="card soft-card">
+              <span class="icon-badge"><i class="fa-solid fa-comments"></i></span>
+              <h3>၆။ FAQ & Sources</h3>
+              <p>မေးလေ့ရှိသောမေးခွန်းများနှင့် official research source links များ။</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Global Arcus" data-icon="fa-globe">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Organization Profile</span>
+            <h2 class="slide-title">Global Arcus သည် international students များအတွက် Study in India bridge ဖြစ်သည်</h2>
+            <p class="slide-lead">
+              Official site တွင် Global Arcus ကို India-based academic consultancy အဖြစ်ဖော်ပြထားပြီး counselling, visa assistance,
+              money transfer guidance, scholarships, complimentary flight support စသည့် student services များကိုညွှန်းဆိုထားသည်။
+            </p>
+          </div>
+
+          <div class="grid-4 mb-6">
+            <div class="metric"><strong>12+</strong><span>Years of experience</span></div>
+            <div class="metric"><strong>10K+</strong><span>International students referenced by official site</span></div>
+            <div class="metric"><strong>40+</strong><span>Student nationalities</span></div>
+            <div class="metric"><strong>100+</strong><span>University scholarship network claim in research files</span></div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <span class="chip mb-4"><i class="fa-solid fa-user-tie"></i> Leadership</span>
+              <h3>Mr. Sachin Shekhar, Founder & CEO</h3>
+              <p>
+                Provided research report တွင် Global Arcus ၏ founder/CEO အဖြစ်ဖော်ပြထားပြီး 12+ years education-sector experience,
+                African and international student outreach, scholarship counselling work များဖြင့် brand profile ကိုတည်ဆောက်ထားသည်။
+              </p>
+            </article>
+            <article class="card">
+              <span class="chip mb-4"><i class="fa-solid fa-location-dot"></i> Offices</span>
+              <h3>India HQ + Africa branch network</h3>
+              <p>
+                India headquarters: Images Tower, B-27, Sector-132, Noida, Uttar Pradesh. Research files တွင် Zimbabwe branch
+                နှင့် Africa/SAARC/Papua New Guinea outreach contexts များလည်းပါဝင်သည်။
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Services" data-icon="fa-handshake-angle">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">What Global Arcus Provides</span>
+            <h2 class="slide-title">Admission ကနေ India campus arrival အထိ support ecosystem</h2>
+            <p class="slide-lead">
+              Webinar တွင် “service value” ကိုရှင်းပြရန် အဓိက service blocks များကို application journey အတိုင်းစီထားသည်။
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-comments"></i></span>
+              <h3>Free Counselling</h3>
+              <p>Course, university, country readiness, budget and family decision support ကို student profile အလိုက်ရှင်းပြနိုင်သည်။</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-award"></i></span>
+              <h3>Partial Scholarship Guidance</h3>
+              <p>Tuition discount, hostel/food support, scholarship test and university-linked award process များကိုချိတ်ဆက်ပေးနိုင်သည်။</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-passport"></i></span>
+              <h3>Visa Assistance</h3>
+              <p>Admission letter, visa letter, passport, education certificates, bank statement, photos စသည့် documents များကို checklist လုပ်ပေးသည်။</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-money-bill-transfer"></i></span>
+              <h3>Payment Guidance</h3>
+              <p>Official Global Arcus payment page အရ fees ကို university account သို့သာပေးသွင်းရပြီး bank transfer သည် 15-20 days ကြာနိုင်သည်။</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-plane-departure"></i></span>
+              <h3>Flight & Travel Support</h3>
+              <p>Scholarship test passing and conditions အပေါ်မူတည်ပြီး international/domestic flight and cab drop support ပါဝင်နိုင်သည်။</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-laptop"></i></span>
+              <h3>Online Study Mode</h3>
+              <p>India သို့မလာနိုင်သေးသူများအတွက် BBA, BCA, BCom, MBA, MCA ကဲ့သို့ online degree pathway များကိုစဉ်းစားနိုင်သည်။</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Why India" data-icon="fa-chart-line">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Indian Higher Education Opportunity</span>
+            <h2 class="slide-title">India သည် scale ကြီး၊ English-medium options များပြားပြီး cost-effective ဖြစ်သော destination</h2>
+            <p class="slide-lead">
+              Ministry of Education / PIB ၏ AISHE 2021-22 release အရ India higher education သည် 4.33 crore enrolment,
+              1,168 universities, 45,473 colleges, 12,002 standalone institutions အထိရှိသော massive ecosystem ဖြစ်သည်။
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card chart-panel">
+              <h3>Higher education enrolment growth</h3>
+              <canvas id="enrolmentChart"></canvas>
+            </div>
+            <div class="grid-2">
+              <div class="metric"><strong>5.2+ Cr</strong><span>Total higher education enrolment (2024-25 estimated)</span></div>
+              <div class="metric"><strong>32.1</strong><span>Gross Enrolment Ratio (2024-25)</span></div>
+              <div class="metric"><strong>1.2+ Cr</strong><span>STEM students at UG/PG levels</span></div>
+              <div class="metric"><strong>1.35 Cr</strong><span>Total graduates in 2024-25</span></div>
+            </div>
+          </div>
+
+          <div class="grid-4 mt-6">
+            <article class="card soft-card">
+              <h3>Affordable</h3>
+              <p>Western destinations များနှင့်နှိုင်းယှဉ်လျှင် tuition/living cost ပိုသက်သာနိုင်သည်။</p>
+            </article>
+            <article class="card soft-card">
+              <h3>English Medium</h3>
+              <p>International students အတွက် English-taught programmes ရွေးချယ်စရာများပါဝင်သည်။</p>
+            </article>
+            <article class="card soft-card">
+              <h3>Course Diversity</h3>
+              <p>Engineering, IT, business, pharmacy, agriculture, humanities, health sciences စသည်ဖြင့်ကျယ်ပြန့်သည်။</p>
+            </article>
+            <article class="card soft-card">
+              <h3>Career Exposure</h3>
+              <p>Large market, internships, industry-connected programmes နှင့် practical learning opportunities ရှိနိုင်သည်။</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Education System" data-icon="fa-building-columns">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Indian Educational System</span>
+            <h2 class="slide-title">တက္ကသိုလ်၊ ကောလိပ်၊ course နှင့် regulatory bodies များကိုနားလည်ထားရမည်</h2>
+            <p class="slide-lead">
+              Indian higher education ကိုနားလည်ရန် “institution type + recognition + accreditation + ranking” လေးခုကိုပေါင်းကြည့်ရသည်။
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card deep-card">
+              <h3>1. Institution Types</h3>
+              <ul class="space-y-2" style="color: rgba(255,255,255,0.74); font-size: 0.9rem;">
+                <li><strong>Central Universities:</strong> Government funded, research focused</li>
+                <li><strong>State Public/Private:</strong> Regional universities</li>
+                <li><strong>Deemed-to-be:</strong> Private with university status</li>
+                <li><strong>Autonomous Colleges:</strong> Independent curriculum</li>
+                <li><strong>Institutes of National Importance:</strong> IIT, NIT - highest tier</li>
+              </ul>
+            </article>
+            <article class="card deep-card">
+              <h3>2. Accreditation Levels (NAAC)</h3>
+              <ul class="space-y-2" style="color: rgba(255,255,255,0.74); font-size: 0.9rem;">
+                <li><strong>A++/A+ (3.26+):</strong> Highest quality signal</li>
+                <li><strong>A (3.01-3.25):</strong> Good quality; verify course fit</li>
+                <li><strong>B (2.51-3.00):</strong> Acceptable but limited visibility</li>
+                <li><strong>Not accredited:</strong> Red flag - verify UGC separately</li>
+                <li><strong>Note:</strong> Course-level approval required separately</li>
+              </ul>
+            </article>
+            <article class="card deep-card">
+              <h3>3. Recognition Framework</h3>
+              <ul class="space-y-2" style="color: rgba(255,255,255,0.74); font-size: 0.9rem;">
+                <li><strong>UGC listed:</strong> Mandatory for degree validity</li>
+                <li><strong>AICTE approved:</strong> Engineering/Tech/Management</li>
+                <li><strong>PCI/NMC/BCI:</strong> Pharmacy/Medical/Law approvals</li>
+                <li><strong>NEP 2020 aligned:</strong> Modern curriculum</li>
+                <li><strong>Check NAAC/NIRF:</strong> Quality indicators</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="grid-4 mt-6">
+            <article class="card">
+              <span class="chip mb-4">UGC</span>
+              <h3>University Grants Commission</h3>
+              <p>Regulatory authority for university education; maintains standards for teaching, examination, research, and academic integrity across India.</p>
+            </article>
+            <article class="card">
+              <span class="chip mb-4">AICTE</span>
+              <h3>Technical Education Board</h3>
+              <p>Approves Engineering, Technology, Management, Pharmacy, Architecture; crucial for employer recognition globally.</p>
+            </article>
+            <article class="card">
+              <span class="chip mb-4">NAAC</span>
+              <h3>Quality Assurance</h3>
+              <p>National Assessment and Accreditation Council; evaluates institutional quality on teaching, research, infrastructure; A++/A+ signals excellence.</p>
+            </article>
+            <article class="card">
+              <span class="chip mb-4">NIRF</span>
+              <h3>Performance Ranking</h3>
+              <p>National Institutional Ranking Framework; official government ranking comparing institutions on teaching, research, placements, and reputation.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Quality Checks" data-icon="fa-award">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Accreditation & Ranking</span>
+            <h2 class="slide-title">University ရွေးချယ်ရာတွင် NAAC grade, NIRF rank, official recognition ကိုတွဲစစ်ပါ</h2>
+            <p class="slide-lead">
+              Student decision တွင် logo/advertisement တစ်ခုတည်းမဟုတ်ဘဲ accreditation/ranking/recognition documents ကို fact-check လုပ်ရန်လိုအပ်သည်။
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>NAAC grade interpretation</h3>
+              <div class="table-wrap mt-4">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Grade</th>
+                      <th>CGPA Band</th>
+                      <th>Meaning for students</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="pill green">A++</span></td><td>3.51 - 4.00</td><td>Highest accreditation band in current public NAAC references.</td></tr>
+                    <tr><td><span class="pill gold">A+</span></td><td>3.26 - 3.50</td><td>Strong quality signal; many Global Arcus partner claims focus on A/A+ universities.</td></tr>
+                    <tr><td><span class="pill">A</span></td><td>3.01 - 3.25</td><td>Accredited quality band, but programme-specific fit still needs checking.</td></tr>
+                    <tr><td><span class="pill red">Not accredited</span></td><td>Below required threshold / not assessed</td><td>Needs extra caution and recognition verification.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card chart-panel">
+              <h3>Student enrolment by level</h3>
+              <canvas id="levelChart"></canvas>
+            </div>
+          </div>
+
+          <div class="warning mt-6">
+            <h3 class="font-black text-xl mb-2">Webinar talking point</h3>
+            <p class="text-slate-700 leading-relaxed">
+              “NAAC A+” ဆိုတာ တက္ကသိုလ်တစ်ခုလုံး၏ quality signal ဖြစ်ပြီး course တစ်ခုချင်းစီ၏ approval/recognition ကိုအစားထိုးမည်မဟုတ်ပါ။
+              Engineering/Management/Pharmacy စသည့် technical programmes များတွင် AICTE or relevant council approval ကိုပါစစ်သင့်သည်။
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Scholarship" data-icon="fa-scale-balanced">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Scholarship Reality</span>
+            <h2 class="slide-title">Global Arcus scholarship သည် partial scholarship ဖြစ်ကြောင်း upfront ရှင်းပြပါ</h2>
+            <p class="slide-lead">
+              Official scholarship/application pages တွင် fully funded scholarship မဟုတ်ကြောင်း၊ scholarship is provided by university and not by Global Arcus ဟူသော acknowledgement များပါဝင်သည်။
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="warning">
+              <h3 class="font-black text-xl mb-3">အရေးကြီးသောရှင်းလင်းချက်</h3>
+              <ul class="space-y-3 text-slate-700 leading-relaxed">
+                <li><strong>Fully funded မဟုတ်ပါ။</strong> Partial scholarship only ဖြစ်သည်။</li>
+                <li><strong>Exam result အပေါ်မူတည်သည်။</strong> Scholarship test pass ဖြစ်ရန်လိုအပ်သည်။</li>
+                <li><strong>University-linked award ဖြစ်သည်။</strong> Scholarship ကို university မှပေးသည်ဟု application page တွင် confirm ခိုင်းထားသည်။</li>
+                <li><strong>Student-side costs ရှိသည်။</strong> Registration fee, tuition balance, document/visa/payment charges စသည်တို့ကိုကြိုတင်တွက်ထားရန်လိုသည်။</li>
+                <li><strong>Payment safety:</strong> Fees များကို offer letter ထဲက university account သို့သာပေးသွင်းရမည်။</li>
+              </ul>
+            </div>
+            <div class="card chart-panel">
+              <h3>Typical scholarship value structure</h3>
+              <canvas id="scholarshipChart"></canvas>
+            </div>
+          </div>
+
+          <div class="grid-3 mt-6">
+            <article class="card">
+              <h3>Scholarship Exam</h3>
+              <p>Official page အရ online mode, 120 minutes, 60 questions, Basic Mathematics 20, English Communication 20, Mental Aptitude 20, passing 60% ဖြစ်သည်။</p>
+            </article>
+            <article class="card">
+              <h3>Flight Support</h3>
+              <p>Scholarship test passing and conditions အရ free international/domestic flight support and cab drop support ကို official offers page တွင်ဖော်ပြထားသည်။</p>
+            </article>
+            <article class="card">
+              <h3>Family Decision</h3>
+              <p>Parents များအတွက် “what is covered / what is self-paid / what is refundable” ကို application မတင်ခင် written confirmation ယူရန်အကြံပြုပါ။</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="University List" data-icon="fa-school">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">University & Fees Explorer</span>
+            <h2 class="slide-title">Research files ထဲမှ webinar-ready university comparison</h2>
+            <p class="slide-lead">
+              အောက်ပါ table သည် provided research HTML files ထဲမှ university/fee/deadline/airport data များကို presentation အတွက်ပြန်စီထားခြင်းဖြစ်သည်။
+              Fees သည် intake, course, scholarship result, university policy အပေါ်မူတည်၍ပြောင်းနိုင်သောကြောင့် final offer letter ဖြင့် confirm လုပ်ရမည်။
+            </p>
+          </div>
+
+          <div class="table-tools">
+            <input class="search-input" id="uniSearch" type="search" placeholder="Search university, NAAC, airport, fee..." aria-label="Search universities">
+            <span class="chip"><i class="fa-solid fa-filter"></i> Search works live</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>University / Institution</th>
+                  <th>Quality Signal</th>
+                  <th>Estimated First-Year Fee</th>
+                  <th>Accommodation</th>
+                  <th>Deadline</th>
+                  <th>Nearest Airport</th>
+                  <th>Best Fit Talking Point</th>
+                </tr>
+              </thead>
+              <tbody id="uniRows">
+                <tr>
+                  <td><strong>NIST University</strong></td>
+                  <td><span class="pill">NAAC A</span></td>
+                  <td><strong>$2,200 USD</strong></td>
+                  <td>Free accommodation</td>
+                  <td>1 June 2026</td>
+                  <td>Bhubaneswar (BBI)</td>
+                  <td>Tech and applied programmes; East India location.</td>
+                </tr>
+                <tr>
+                  <td><strong>Royal Global University</strong></td>
+                  <td><span class="pill">UGC / AIU approved</span></td>
+                  <td><strong>$2,200 USD</strong><br><span class="text-xs text-indigo-700 font-bold">Flight included note</span></td>
+                  <td>Free accommodation</td>
+                  <td>1 June 2026</td>
+                  <td>Guwahati (GAU)</td>
+                  <td>North-East India option; broad course portfolio.</td>
+                </tr>
+                <tr>
+                  <td><strong>Gulzar Group of Institutions</strong></td>
+                  <td><span class="pill gold">NAAC A+</span></td>
+                  <td><strong>$2,495 USD</strong></td>
+                  <td>Free accommodation</td>
+                  <td>1 July 2026</td>
+                  <td>Chandigarh (IXC)</td>
+                  <td>Punjab/Chandigarh region; practical technical education positioning.</td>
+                </tr>
+                <tr>
+                  <td><strong>SR University</strong></td>
+                  <td><span class="pill">NAAC A</span></td>
+                  <td><strong>$2,350 USD</strong></td>
+                  <td>Free accommodation</td>
+                  <td>1 June 2026</td>
+                  <td>Hyderabad (HYD)</td>
+                  <td>Hyderabad ecosystem; STEM and business appeal.</td>
+                </tr>
+                <tr>
+                  <td><strong>SOA University</strong></td>
+                  <td><span class="pill green">NAAC A++</span></td>
+                  <td><strong>$2,800 USD</strong></td>
+                  <td>Free accommodation</td>
+                  <td>1 July 2026</td>
+                  <td>Bhubaneswar (BBI)</td>
+                  <td>Higher accreditation signal; useful for quality-focused families.</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Graphic Era University</strong><br><span class="pill gold">Myanmar Student Special</span></td>
+                  <td><span class="pill gold">NAAC A+</span><br><span class="pill mt-1">NIRF 2025 University Rank 48</span></td>
+                  <td><strong>$2,310 USD</strong><br>+ $250 first-year uniform fee<br><strong>Total: $2,560 USD</strong></td>
+                  <td>Free accommodation</td>
+                  <td>1 July 2026</td>
+                  <td>Dehradun (DED)</td>
+                  <td>Strong Myanmar webinar highlight due to special rate and student media assets.</td>
+                </tr>
+                <tr>
+                  <td><strong>Rungta Skill University</strong></td>
+                  <td><span class="pill">NAAC A</span></td>
+                  <td><strong>$2,475 USD</strong></td>
+                  <td>Free accommodation</td>
+                  <td>1 June 2026</td>
+                  <td>Raipur (RPR)</td>
+                  <td>Skill-oriented positioning; practical pathway conversation.</td>
+                </tr>
+                <tr>
+                  <td><strong>MATS University</strong></td>
+                  <td><span class="pill gold">NAAC A+</span></td>
+                  <td>Direct inquiry</td>
+                  <td>Available</td>
+                  <td>June/July 2026</td>
+                  <td>Raipur (RPR)</td>
+                  <td>Use as inquiry-based option when course fit matters more than fixed fee.</td>
+                </tr>
+                <tr>
+                  <td><strong>Marwadi University</strong></td>
+                  <td><span class="pill gold">NAAC A+</span></td>
+                  <td>Direct inquiry</td>
+                  <td>Available</td>
+                  <td>June/July 2026</td>
+                  <td>Rajkot (HSR)</td>
+                  <td>Western India option; broad private university portfolio.</td>
+                </tr>
+                <tr>
+                  <td><strong>PP Savani University</strong></td>
+                  <td><span class="pill gold">NAAC A+</span></td>
+                  <td>Direct inquiry</td>
+                  <td>Available</td>
+                  <td>June/July 2026</td>
+                  <td>Surat (STV)</td>
+                  <td>Healthcare/management/STEM inquiry option.</td>
+                </tr>
+                <tr>
+                  <td><strong>Desh Bhagat University</strong></td>
+                  <td><span class="pill gold">NAAC A+</span></td>
+                  <td>Direct inquiry</td>
+                  <td>Available</td>
+                  <td>June/July 2026</td>
+                  <td>Chandigarh / Amloh</td>
+                  <td>Punjab region option; verify programme approval by course.</td>
+                </tr>
+                <tr>
+                  <td><strong>Graphic Era Hill University Bhimtal</strong></td>
+                  <td><span class="pill">Accredited</span></td>
+                  <td>Direct inquiry</td>
+                  <td>Available</td>
+                  <td>July 2026</td>
+                  <td>Pantnagar / Dehradun</td>
+                  <td>Hill campus option; compare course availability carefully.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Courses" data-icon="fa-book-open">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Course Pathways</span>
+            <h2 class="slide-title">Myanmar students အတွက် course choice ကို career outcome နဲ့ချိတ်ပြောပါ</h2>
+            <p class="slide-lead">
+              Course ရွေးချယ်ရာတွင် “interest + budget + English readiness + family affordability + future employment” ကိုတစ်ပြိုင်နက်စဉ်းစားသင့်သည်။
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-code"></i></span>
+              <h3>Computer / IT</h3>
+              <p><strong>Courses:</strong> BCA, B.Tech CSE, AI/Data Science, Cybersecurity, MCA<br><strong>Career:</strong> Software developer, data analyst, system engineer<br><strong>Advantage:</strong> Global remote work and startup opportunities</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-briefcase"></i></span>
+              <h3>Business / Management</h3>
+              <p><strong>Courses:</strong> BBA, BCom, MBA, Finance<br><strong>Career:</strong> Business analyst, HR manager, finance professional, entrepreneur<br><strong>Family fit:</strong> Business succession and expansion opportunities</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-gears"></i></span>
+              <h3>Engineering</h3>
+              <p><strong>Courses:</strong> Mechanical, Civil, Electrical, CSE, Electronics<br><strong>Career:</strong> Project engineer, manufacturing, infrastructure, tech roles<br><strong>Requirement:</strong> AICTE approval crucial for employer recognition</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-flask-vial"></i></span>
+              <h3>Science / Health</h3>
+              <p><strong>Courses:</strong> Biotech, Microbiology, Pharmacy, Public Health<br><strong>Career:</strong> Pharmaceutical industry, clinical research, healthcare<br><strong>Global:</strong> M.Tech/PhD and research career paths</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-hotel"></i></span>
+              <h3>Hospitality & Skill</h3>
+              <p><strong>Courses:</strong> Hotel management, aviation, tourism, applied skills<br><strong>Career:</strong> Hotel operations, airline staff, travel industry<br><strong>Placement:</strong> Often has strong internship-to-job pathway</p>
+            </article>
+            <article class="card">
+              <span class="icon-badge"><i class="fa-solid fa-globe"></i></span>
+              <h3>Education to Work Path</h3>
+              <p><strong>Final year:</strong> Placement + internship + alumni network<br><strong>Progression:</strong> Entry (15-25 LPA) → Mid (25-45 LPA) → Senior (45+ LPA)<br><strong>Myanmar benefit:</strong> India salary + remote options + entrepreneurship</p>
+            </article>
+          </div>
+
+          <div class="warning mt-6">
+            <h3 class="font-black text-xl mb-2">Course Decision Framework</h3>
+            <p class="text-slate-700 leading-relaxed">
+              Student choice should not focus only on university ranking but on "Does this course + university + location + cost + career outcome match this student's 5-year plan?" Consider internship opportunities, alumni placement data, and industry connections rather than brand name alone.
+            </p>
+              “ဘယ် university ကအကောင်းဆုံးလဲ” ထက် “ကျောင်းသားရဲ့ background, course fit, budget, recognition, future plan နဲ့ဘယ်ဟာကိုက်လဲ” ဆိုတာကိုအဓိကထားပြောပါ။
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Process" data-icon="fa-route">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Application to Arrival</span>
+            <h2 class="slide-title">Application process ကို student journey အနေနဲ့ပြောရင်နားလည်လွယ်သည်</h2>
+            <p class="slide-lead">
+              Webinar participant များအတွက် “ဘာကိုအရင်လုပ်ရမလဲ” ဆိုတာကို ၅ ဆင့်ဖြင့်မြင်သာအောင်ဖော်ပြထားသည်။
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; counter-reset: step;">
+            <article class="step">
+              <h3>1. Profile Check</h3>
+              <p>Academic marks (10+2), passport validity (2+ years), course preference, family budget, sponsor documents prepare.</p>
+            </article>
+            <article class="step">
+              <h3>2. Online Application</h3>
+              <p>Fill Global Arcus portal form carefully; acknowledge partial scholarship terms; submit required documents (marks, passport copy).</p>
+            </article>
+            <article class="step">
+              <h3>3. Scholarship Test</h3>
+              <p>120 minutes, 60 questions, 60% pass required. Math (20Q) + English (20Q) + Aptitude (20Q). Results available online immediately.</p>
+            </article>
+            <article class="step">
+              <h3>4. Admission Offer</h3>
+              <p>Provisional admission letter received; verify scholarship coverage details; confirm registration and tuition fees breakdown.</p>
+            </article>
+            <article class="step">
+              <h3>5. Fee Payment</h3>
+              <p>Pay ONLY to university bank account from offer letter. 15-20 days for transfer. Keep receipt, SWIFT copy, transaction ID safely.</p>
+            </article>
+            <article class="step">
+              <h3>6. Visa & Travel</h3>
+              <p>Collect visa letter; gather documents; visa appointment; book flight; arrange airport pickup; arrive before reporting date.</p>
+            </article>
+          </div>
+
+          <div class="grid-2 mt-6">
+            <div class="card">
+              <h3>Visa document checklist</h3>
+              <ul class="space-y-2">
+                <li>Passport original and copies</li>
+                <li>Academic certificates and transcripts</li>
+                <li>Provisional admission letter and visa letter</li>
+                <li>University fee payment receipt</li>
+                <li>Parent/sponsor bank statement</li>
+                <li>Passport photos and travel itinerary</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Payment safety checklist</h3>
+              <ul class="space-y-2">
+                <li>Offer letter ထဲက bank details ကိုသာအသုံးပြုပါ။</li>
+                <li>Agent/personal account သို့ fee မလွှဲပါနှင့်။</li>
+                <li>Bank transfer timing 15-20 days ထိကြာနိုင်ကြောင်း plan လုပ်ပါ။</li>
+                <li>Receipt, SWIFT copy, transaction reference များကိုသိမ်းထားပါ။</li>
+                <li>Refund/non-refundable policy ကို written confirmation ယူပါ။</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Timeline" data-icon="fa-calendar-days">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">2025-26 Admission Timeline</span>
+            <h2 class="slide-title">Deadline မတိုင်ခင် documents, payment, visa ကို strategic buffer နဲ့စီမံပါ</h2>
+            <p class="slide-lead">
+              University deadlines, application processing, scholarship results, payment timelines, visa processing (20-30 days), and travel arrangements ကို integrated timeline အဖြစ်မြင်ရန်လိုသည်။
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <div class="metric"><strong>May 15-30</strong><span>Application deadline for most universities (2025)</span></div>
+            <div class="metric"><strong>June 1-15</strong><span>Scholarship test scheduled and results announced</span></div>
+            <div class="metric"><strong>June 20-July 5</strong><span>Offer letter and fee payment deadline (typically 2-3 weeks)</span></div>
+            <div class="metric"><strong>July 10-Aug 10</strong><span>Visa application, processing, and travel booking window</span></div>
+          </div>
+
+          <div class="grid-2 mt-6">
+            <div class="card">
+              <h3>2025 Timeline Recommendations</h3>
+              <div class="table-wrap mt-4">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Timeline</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Preparation</strong></td><td>Feb-Apr 2025</td><td>College select, documents gather, passport renew if needed</td></tr>
+                    <tr><td><strong>Apply</strong></td><td>May 1-30</td><td>Submit online form before deadline; track confirmation email</td></tr>
+                    <tr><td><strong>Test</strong></td><td>Jun 5-15</td><td>Take scholarship exam; get result same day</td></tr>
+                    <tr><td><strong>Pay</strong></td><td>Jun 20-Jul 5</td><td>Pay fee to university account; save receipt and SWIFT</td></tr>
+                    <tr><td><strong>Visa</strong></td><td>Jul 10-Aug 5</td><td>Apply visa; attend appointment; 2-4 weeks for approval</td></tr>
+                    <tr><td><strong>Travel</strong></td><td>Aug 10-20</td><td>Book flight; confirm airport pickup; arrive by reporting date</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Critical Buffer Points</h3>
+              <ul class="space-y-3">
+                <li><strong>Before deadline:</strong> Submit 5 days early (server issues, document problems)</li>
+                <li><strong>Payment:</strong> Pay within 5 days of offer (fee seats fill quickly)</li>
+                <li><strong>Visa:</strong> Apply immediately after receiving offer letter (20-30 days processing)</li>
+                <li><strong>Travel:</strong> Arrive 3-5 days before reporting (adjustment time)</li>
+                <li><strong>2025 Update:</strong> Confirm all dates with university directly - this timeline is reference only</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card mt-6">
+            <h3>Recommended webinar advice</h3>
+            <div class="grid-3 mt-4">
+              <div>
+                <span class="pill">Before applying</span>
+                <p class="mt-3">Passport validity, marksheets, budget plan, course choice, parent sponsor documents ready ထားပါ။</p>
+              </div>
+              <div>
+                <span class="pill gold">Before payment</span>
+                <p class="mt-3">Offer letter, scholarship coverage, total self-paid fee, deadline, refund policy ကို written confirmation ယူပါ။</p>
+              </div>
+              <div>
+                <span class="pill green">Before travel</span>
+                <p class="mt-3">Visa, flight ticket, airport pickup contact, university reporting date, hostel arrival protocol ကို final confirm လုပ်ပါ။</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Myanmar Support" data-icon="fa-plane-arrival">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Myanmar Student Confidence</span>
+            <h2 class="slide-title">Real student media assets တွေက webinar trust-building အတွက်အရေးကြီးသည်</h2>
+            <p class="slide-lead">
+              Provided photos/videos တွေကို “airport pickup, campus arrival, current Myanmar student presence” ဆိုတဲ့ proof-oriented story အဖြစ်အသုံးပြုထားသည်။
+            </p>
+          </div>
+
+          <div class="media-grid">
+            <div class="media-tile">
+              <img src="Airport pickup dehradun.jpg" alt="Myanmar students airport pickup in Dehradun">
+            </div>
+            <div class="grid-1">
+              <div class="media-tile mb-4" style="min-height: 220px;">
+                <img src="Joseph.png" alt="Myanmar student at Graphic Era University">
+              </div>
+              <div class="media-tile" style="min-height: 220px;">
+                <video src="GA Myanmar.mp4" poster="gamm.png" controls preload="metadata" playsinline></video>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3 mt-6">
+            <article class="card">
+              <h3>Arrival reassurance</h3>
+              <p>Airport pickup photo သည် “students reach India safely” message ကို visual proof အနေနဲ့ကူညီပေးသည်။</p>
+            </article>
+            <article class="card">
+              <h3>Campus familiarity</h3>
+              <p>Myanmar student at Graphic Era photo သည် prospective students များအတွက် campus life ကိုပိုနီးစပ်စေသည်။</p>
+            </article>
+            <article class="card">
+              <h3>Brand localization</h3>
+              <p>Global Arcus Myanmar logo/video သည် webinar audience ကို local channel အနေနဲ့ယုံကြည်မှုတိုးစေသည်။</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="FAQ" data-icon="fa-circle-question">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Frequently Asked Questions</span>
+            <h2 class="slide-title">Audience Q&A အတွက် ready-made answers</h2>
+            <p class="slide-lead">
+              Webinar နောက်ဆုံးပိုင်းတွင်အများဆုံးမေးနိုင်သောမေးခွန်းများကို short, clear, non-misleading answers အဖြစ်ပြင်ထားသည်။
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>၁။ Global Arcus scholarship က အခမဲ့လား?</h3>
+              <p>အလုံးစုံအခမဲ့မဟုတ်ပါ။ Official Global Arcus scholarship/application pages တွင် partial scholarship only ဟုဖော်ပြထားသည်။ Student မှ registration fee နှင့် tuition balance များရှိနိုင်သည်။</p>
+            </article>
+            <article class="card">
+              <h3>၂။ Scholarship ကို Global Arcus ကပေးတာလား?</h3>
+              <p>Application page တွင် scholarship is provided by university and not by Global Arcus ဟု applicant acknowledgement ပါရှိသည်။ Global Arcus သည် pathway/counselling/coordination role ဖြစ်သည်။</p>
+            </article>
+            <article class="card">
+              <h3>၃။ India degree ကိုအသိအမှတ်ပြုလား?</h3>
+              <p>University recognition, course approval, accreditation ကိုစစ်ရမည်။ UGC-recognized university, relevant professional council approval, NAAC/NIRF quality signals ကိုတွဲစစ်ပါ။</p>
+            </article>
+            <article class="card">
+              <h3>၄။ Fee ကိုဘယ်သူ့ဆီပေးရမလဲ?</h3>
+              <p>Offer letter ထဲက university account သို့သာ direct payment လုပ်ပါ။ Personal/intermediary account များသို့မလွှဲသင့်ပါ။</p>
+            </article>
+            <article class="card">
+              <h3>၅။ Visa ကိုဘယ် documents လိုလဲ?</h3>
+              <p>Admission letter, visa letter, passport, academic originals/copies, payment receipt, sponsor bank statement, photos, travel itinerary စသည်တို့လိုအပ်နိုင်သည်။ Embassy/official visa portal ကို final check လုပ်ပါ။</p>
+            </article>
+            <article class="card">
+              <h3>၆။ ဘယ် university ကိုရွေးရမလဲ?</h3>
+              <p>Budget, course fit, accreditation, airport access, student support, hostel/food, employment goal အပေါ်မူတည်၍ရွေးပါ။ Fee table သည် comparison starting point သာဖြစ်သည်။</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Sources" data-icon="fa-link">
+        <div class="slide-inner">
+          <div class="section-head">
+            <span class="slide-kicker">Research References</span>
+            <h2 class="slide-title">Official Sources & Verification Links</h2>
+            <p class="slide-lead">
+              This presentation is based on official Global Arcus information, Indian government education statistics (AISHE data), recognized accreditation frameworks (NAAC, NIRF, UGC, AICTE), and verified university data. All key information should be confirmed with official sources before making decisions.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Official online sources</h3>
+              <ul class="source-list mt-4">
+                <li>Global Arcus homepage: <a href="https://www.globalarcus.com/" target="_blank" rel="noreferrer">https://www.globalarcus.com/</a></li>
+                <li>Global Arcus scholarship: <a href="https://www.globalarcus.com/scholarship.aspx" target="_blank" rel="noreferrer">https://www.globalarcus.com/scholarship.aspx</a></li>
+                <li>Global Arcus scholarship exam: <a href="https://www.globalarcus.com/scholarship-exam.aspx" target="_blank" rel="noreferrer">https://www.globalarcus.com/scholarship-exam.aspx</a></li>
+                <li>Global Arcus application page: <a href="https://www.globalarcus.com/apply-now.aspx" target="_blank" rel="noreferrer">https://www.globalarcus.com/apply-now.aspx</a></li>
+                <li>Global Arcus payment mode: <a href="https://www.globalarcus.com/payment-mode.aspx" target="_blank" rel="noreferrer">https://www.globalarcus.com/payment-mode.aspx</a></li>
+                <li>PIB / Ministry of Education AISHE 2021-22 release: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1999713" target="_blank" rel="noreferrer">https://www.pib.gov.in/PressReleasePage.aspx?PRID=1999713</a></li>
+                <li>AISHE portal: <a href="https://aishe.gov.in/" target="_blank" rel="noreferrer">https://aishe.gov.in/</a></li>
+                <li>UGC mandate: <a href="https://www.ugc.gov.in/Aboutus/Mandate" target="_blank" rel="noreferrer">https://www.ugc.gov.in/Aboutus/Mandate</a></li>
+                <li>AICTE official site: <a href="https://www.aicte.gov.in/" target="_blank" rel="noreferrer">https://www.aicte.gov.in/</a></li>
+                <li>NAAC assessment/accreditation: <a href="https://naac.gov.in/index.php/en/assessment-accreditation" target="_blank" rel="noreferrer">https://naac.gov.in/index.php/en/assessment-accreditation</a></li>
+                <li>NIRF official site: <a href="https://www.nirfindia.org/" target="_blank" rel="noreferrer">https://www.nirfindia.org/</a></li>
+                <li>NIRF 2025 University ranking: <a href="https://www.nirfindia.org/Rankings/2025/UniversityRanking.html" target="_blank" rel="noreferrer">https://www.nirfindia.org/Rankings/2025/UniversityRanking.html</a></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Important Disclaimer</h3>
+              <div class="warning mt-4">
+                <h3 class="font-black text-lg mb-2">Verification Required</h3>
+                <p class="text-slate-700 leading-relaxed">
+                  Fees, dates, scholarship coverage, visa requirements, and university policies can change. Students MUST verify final details from:
+                  <ul class="mt-3 space-y-2" style="color: #465366; font-size: 0.9rem;">
+                    <li>✓ Official Global Arcus portal and application acknowledgement</li>
+                    <li>✓ University official website and offer letter</li>
+                    <li>✓ Indian visa portal (indianvisaonline.gov.in) for current requirements</li>
+                    <li>✓ University bank account details (never pay via agent accounts)</li>
+                    <li>✓ Latest NAAC/NIRF rankings and accreditation status</li>
+                  </ul>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="slide-controls" aria-label="Slide controls">
+    <button class="control-btn" id="prevBtn" type="button" aria-label="Previous slide"><i class="fa-solid fa-arrow-left"></i></button>
+    <span class="slide-count" id="slideCount">1 / 1</span>
+    <button class="control-btn" id="nextBtn" type="button" aria-label="Next slide"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const nav = document.getElementById("slideNav");
+    const mobileSelect = document.getElementById("mobileSlideSelect");
+    const progressBar = document.getElementById("progressBar");
+    const slideCount = document.getElementById("slideCount");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const uniSearch = document.getElementById("uniSearch");
+    const uniRows = Array.from(document.querySelectorAll("#uniRows tr"));
+    let currentSlide = 0;
+    const chartInstances = {};
+
+    slides.forEach((slide, index) => {
+      const title = slide.dataset.title || `Slide ${index + 1}`;
+      const icon = slide.dataset.icon || "fa-circle";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "nav-link";
+      button.innerHTML = `<i class="fa-solid ${icon}"></i><span>${index + 1}. ${title}</span>`;
+      button.addEventListener("click", () => goToSlide(index));
+      nav.appendChild(button);
+
+      const option = document.createElement("option");
+      option.value = index;
+      option.textContent = `${index + 1}. ${title}`;
+      mobileSelect.appendChild(option);
+    });
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentSlide = index;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === index);
+      });
+
+      Array.from(nav.children).forEach((button, buttonIndex) => {
+        button.classList.toggle("active", buttonIndex === index);
+      });
+
+      mobileSelect.value = String(index);
+      progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+      slideCount.textContent = `${index + 1} / ${slides.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      initCharts();
+    }
+
+    prevBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentSlide + 1));
+    mobileSelect.addEventListener("change", () => goToSlide(Number(mobileSelect.value)));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "PageDown") goToSlide(currentSlide + 1);
+      if (event.key === "ArrowLeft" || event.key === "PageUp") goToSlide(currentSlide - 1);
+      if (event.key.toLowerCase() === "f") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+    });
+
+    if (uniSearch) {
+      uniSearch.addEventListener("input", () => {
+        const query = uniSearch.value.trim().toLowerCase();
+        uniRows.forEach((row) => {
+          row.style.display = row.textContent.toLowerCase().includes(query) ? "" : "none";
+        });
+      });
+    }
+
+    function initCharts() {
+      if (!window.Chart) return;
+      const enrolmentCanvas = document.getElementById("enrolmentChart");
+      const levelCanvas = document.getElementById("levelChart");
+      const scholarshipCanvas = document.getElementById("scholarshipChart");
+
+      if (enrolmentCanvas && enrolmentCanvas.closest(".slide").classList.contains("active") && !chartInstances.enrolment) {
+        chartInstances.enrolment = new Chart(enrolmentCanvas, {
+          type: "line",
+          data: {
+            labels: ["2014-15", "2020-21", "2022-23", "2024-25"],
+            datasets: [{
+              label: "Higher education enrolment (crore)",
+              data: [3.42, 4.14, 4.58, 5.2],
+              borderColor: "#0879d8",
+              backgroundColor: "rgba(8, 121, 216, 0.12)",
+              fill: true,
+              tension: 0.35,
+              pointRadius: 5,
+              pointBackgroundColor: "#0879d8"
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (context) => `${context.parsed.y} crore students` } }
+            },
+            scales: {
+              y: { beginAtZero: false, min: 3.2, ticks: { callback: (value) => `${value} Cr` } }
+            }
+          }
+        });
+      }
+
+      if (levelCanvas && levelCanvas.closest(".slide").classList.contains("active") && !chartInstances.level) {
+        chartInstances.level = new Chart(levelCanvas, {
+          type: "doughnut",
+          data: {
+            labels: ["Undergraduate", "Postgraduate", "Other levels"],
+            datasets: [{
+              data: [78.9, 12.1, 9],
+              backgroundColor: ["#0879d8", "#0d8b68", "#d99913"],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "bottom" },
+              tooltip: { callbacks: { label: (context) => `${context.label}: ${context.parsed}%` } }
+            },
+            cutout: "62%"
+          }
+        });
+      }
+
+      if (scholarshipCanvas && scholarshipCanvas.closest(".slide").classList.contains("active") && !chartInstances.scholarship) {
+        chartInstances.scholarship = new Chart(scholarshipCanvas, {
+          type: "bar",
+          data: {
+            labels: ["Hostel/Food support", "Tuition self-paid", "Flight support", "Registration fee"],
+            datasets: [{
+              label: "Typical responsibility/value",
+              data: [100, 65, 100, 35],
+              backgroundColor: ["#0d8b68", "#c9483e", "#0879d8", "#d99913"],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (context) => `${context.parsed.y}% indicator for presentation only` } }
+            },
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { callback: (value) => `${value}%` } }
+            }
+          }
+        });
+      }
+    }
+
+    goToSlide(0);
+  </script>
+</body>
+</html>

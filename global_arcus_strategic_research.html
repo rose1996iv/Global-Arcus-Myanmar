@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Arcus - Comprehensive Strategic Research</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pyidaungsu&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Pyidaungsu', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .nav-link.active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .section-content {
+            display: none;
+        }
+        .section-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <nav class="fixed top-0 left-0 h-screen w-64 bg-white border-r border-slate-200 z-50 hidden md:block">
+        <div class="p-6 border-b border-slate-100">
+            <h1 class="text-xl font-bold text-blue-800">Global Arcus</h1>
+            <p class="text-xs text-slate-500 mt-1 uppercase tracking-widest">Research Report</p>
+        </div>
+        <ul class="p-4 space-y-2">
+            <li><button onclick="showSection('overview')" class="nav-link w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-all flex items-center active" id="nav-overview">ခြုံငုံသုံးသပ်ချက်</button></li>
+            <li><button onclick="showSection('who')" class="nav-link w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-all flex items-center" id="nav-who">Who - ဦးဆောင်သူများ</button></li>
+            <li><button onclick="showSection('what')" class="nav-link w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-all flex items-center" id="nav-what">What - ဝန်ဆောင်မှုများ</button></li>
+            <li><button onclick="showSection('why')" class="nav-link w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-all flex items-center" id="nav-why">Why - အဘယ်ကြောင့်</button></li>
+            <li><button onclick="showSection('how')" class="nav-link w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-all flex items-center" id="nav-how">How - လျှောက်ထားပုံ</button></li>
+            <li><button onclick="showSection('when')" class="nav-link w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-all flex items-center" id="nav-when">When - အချိန်ကာလများ</button></li>
+        </ul>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="md:hidden bg-white p-4 border-b flex justify-between items-center fixed top-0 w-full z-50">
+        <span class="font-bold text-blue-800">Global Arcus Report</span>
+        <select onchange="showSection(this.value)" class="bg-slate-100 p-2 rounded text-sm">
+            <option value="overview">Overview</option>
+            <option value="who">Who</option>
+            <option value="what">What</option>
+            <option value="why">Why</option>
+            <option value="how">How</option>
+            <option value="when">When</option>
+        </select>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="md:ml-64 p-6 mt-16 md:mt-0 max-w-6xl mx-auto">
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="section-content active">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">ဗဟိုပြုသုတေသန အကျဉ်းချုပ်</h2>
+                <p class="text-slate-600 leading-relaxed mb-6">
+                    Global Arcus သည် အိန္ဒိယနိုင်ငံ၏ အဆင့်မြင့်ပညာရေးကဏ္ဍတွင် နိုင်ငံတကာကျောင်းသားများအတွက် အကြီးဆုံးသော ပညာသင်ဆုနှင့် အတိုင်ပင်ခံ ကွန်ရက်တစ်ခုဖြစ်သည်။ ဤကဏ္ဍတွင် အဖွဲ့အစည်း၏ အခြေခံဒေတာများနှင့် စီးပွားရေးလုပ်ငန်းပုံစံကို ခြုံငုံတင်ပြထားပါသည်။ အထူးသဖြင့် "Arcus" အမည်တူ အခြားအဖွဲ့အစည်းများနှင့် ခွဲခြားသိမြင်စေရန် ရည်ရွယ်ပါသည်။
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 custom-shadow border-t-4 border-t-blue-600">
+                        <span class="text-slate-500 text-sm block mb-1">အတွေ့အကြုံ</span>
+                        <span class="text-3xl font-bold text-blue-800">၁၂+ နှစ်</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 custom-shadow border-t-4 border-t-green-600">
+                        <span class="text-slate-500 text-sm block mb-1">အာဖရိက နိုင်ငံပေါင်း</span>
+                        <span class="text-3xl font-bold text-green-800">၅၀ နိုင်ငံ</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 custom-shadow border-t-4 border-t-orange-600">
+                        <span class="text-slate-500 text-sm block mb-1">ရုံးစိုက်ရာ ဒေသ</span>
+                        <span class="text-3xl font-bold text-orange-800">၂ ခု (IN/ZW)</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 custom-shadow mb-8">
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2">"Arcus" အမည်တူ အဖွဲ့အစည်းများ နှိုင်းယှဉ်ချက်</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50">
+                                <tr>
+                                    <th class="p-3 border-b">အဖွဲ့အစည်း</th>
+                                    <th class="p-3 border-b">အဓိကကဏ္ဍ</th>
+                                    <th class="p-3 border-b">တည်နေရာ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 border-b font-medium text-blue-700">Global Arcus</td>
+                                    <td class="p-3 border-b">ပညာရေး အတိုင်ပင်ခံ</td>
+                                    <td class="p-3 border-b">India</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 border-b font-medium">Arcus Foundation</td>
+                                    <td class="p-3 border-b">Philanthropy (LGBTQ/Apes)</td>
+                                    <td class="p-3 border-b">USA/UK</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 border-b font-medium">Arcus Global</td>
+                                    <td class="p-3 border-b">Cloud Tech (AWS)</td>
+                                    <td class="p-3 border-b">UK</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 border-b font-medium">Arcus Development</td>
+                                    <td class="p-3 border-b">Mining</td>
+                                    <td class="p-3 border-b">Canada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="overviewChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHO SECTION -->
+        <section id="who" class="section-content">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">Who - ဦးဆောင်သူများနှင့် တည်နေရာများ</h2>
+            <p class="text-slate-600 mb-8">Global Arcus ၏ မောင်းနှင်အားဖြစ်သော အဓိက ခေါင်းဆောင်မှု အဖွဲ့ဝင်များနှင့် ၎င်းတို့၏ နိုင်ငံတကာ ကွန်ရက်များကို ဖော်ပြပေးထားပါသည်။</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- CEO Profile -->
+                <div class="bg-white p-8 rounded-2xl custom-shadow border-l-8 border-blue-800">
+                    <h3 class="text-2xl font-bold text-slate-900">Mr. Sachin Shekhar</h3>
+                    <p class="text-blue-600 font-semibold mb-4 italic">Founder & CEO</p>
+                    <ul class="space-y-3 text-slate-700">
+                        <li class="flex items-start">👉 ပညာရေးနယ်ပယ်တွင် ၁၂ နှစ်ကျော် အတွေ့အကြုံရှိသည်။</li>
+                        <li class="flex items-start">👉 အာဖရိကတိုက်ရှိ နိုင်ငံပေါင်း ၅၀ သို့ ကိုယ်တိုင်သွားရောက် လေ့လာခဲ့သူ။</li>
+                        <li class="flex items-start">👉 စနစ်ကျသော ပညာရေးဝန်ဆောင်မှုများအတွက် စာအုပ်များ ရေးသားထုတ်ဝေခဲ့သည်။</li>
+                    </ul>
+                </div>
+
+                <!-- Office Locations -->
+                <div class="space-y-4">
+                    <div class="bg-slate-800 text-white p-6 rounded-xl">
+                        <h4 class="font-bold text-lg mb-2">India Headquarters</h4>
+                        <p class="text-slate-300 text-sm">Noida, Uttar Pradesh (Images Tower, B-27, Sector-132)</p>
+                        <p class="mt-2 font-mono text-sm text-blue-300">Email: hr@globalarcus.com</p>
+                    </div>
+                    <div class="bg-blue-900 text-white p-6 rounded-xl">
+                        <h4 class="font-bold text-lg mb-2">Zimbabwe Branch</h4>
+                        <p class="text-slate-300 text-sm">Harare (Construction House, 6th Floor)</p>
+                        <p class="mt-2 font-mono text-sm text-blue-300">Phone: +263773057937</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT SECTION -->
+        <section id="what" class="section-content">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">What - ဝန်ဆောင်မှုများနှင့် အကျိုးခံစားခွင့်များ</h2>
+            <div class="bg-amber-50 border-l-4 border-amber-400 p-4 mb-8">
+                <p class="text-amber-800">မှတ်ချက်။ ။ Global Arcus သည် ပညာသင်ဆုကို <strong>"တစ်စိတ်တစ်ပိုင်း (Partial)"</strong> သာ ထောက်ပံ့ခြင်းဖြစ်ပြီး အလုံးစုံ အခမဲ့မဟုတ်ပါ။</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-xl custom-shadow border border-slate-200">
+                    <h4 class="font-bold text-lg text-slate-800 mb-4">အဓိက ဝန်ဆောင်မှုများ</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between p-2 bg-slate-50 rounded"><span>Career Counseling</span> <span class="text-green-600 font-bold">Free</span></div>
+                        <div class="flex justify-between p-2 bg-slate-50 rounded"><span>Visa Assistance</span> <span class="text-green-600 font-bold">Yes</span></div>
+                        <div class="flex justify-between p-2 bg-slate-50 rounded"><span>Flight Ticket (Conditions Apply)</span> <span class="text-green-600 font-bold">Free</span></div>
+                        <div class="flex justify-between p-2 bg-slate-50 rounded"><span>Health Insurance (1st Year)</span> <span class="text-green-600 font-bold">Free</span></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl custom-shadow border border-slate-200">
+                    <h4 class="font-bold text-lg text-slate-800 mb-4">ပညာရေးအဆင့်အတန်း</h4>
+                    <ul class="grid grid-cols-2 gap-2 text-center">
+                        <li class="bg-blue-50 p-3 rounded-lg border border-blue-100">Diploma</li>
+                        <li class="bg-blue-50 p-3 rounded-lg border border-blue-100">Bachelor</li>
+                        <li class="bg-blue-50 p-3 rounded-lg border border-blue-100">Master</li>
+                        <li class="bg-blue-50 p-3 rounded-lg border border-blue-100">PhD</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chart-container mb-8">
+                <canvas id="scholarshipChart"></canvas>
+            </div>
+        </section>
+
+        <!-- WHY SECTION -->
+        <section id="why" class="section-content">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">Why - အိန္ဒိယနိုင်ငံကို ဘာကြောင့် ရွေးချယ်သလဲ</h2>
+            <p class="mb-8 text-slate-600">အိန္ဒိယနိုင်ငံ၏ အဆင့်မြင့်ပညာရေးကဏ္ဍတွင် နိုင်ငံတကာကျောင်းသားများ ပိုမိုများပြားလာရခြင်း၏ အခြေခံအကြောင်းအရင်း ၄ ခု။</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-6 bg-white rounded-xl border border-slate-100 custom-shadow flex gap-4">
+                    <div class="text-4xl">💰</div>
+                    <div>
+                        <h4 class="font-bold text-blue-900">Affordability</h4>
+                        <p class="text-sm text-slate-600">ကုန်ကျစရိတ်မှာ အနောက်နိုင်ငံများနှင့် နှိုင်းယှဉ်ပါက ၄ ပုံ ၁ ပုံခန့်သာ ရှိသဖြင့် ငွေကြေးအရ တွက်ခြေကိုက်သည်။</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-white rounded-xl border border-slate-100 custom-shadow flex gap-4">
+                    <div class="text-4xl">🎓</div>
+                    <div>
+                        <h4 class="font-bold text-blue-900">Diversity of Choice</h4>
+                        <p class="text-sm text-slate-600">AI, VR မှစ၍ Ayurveda အထိ ဘာသာရပ်များ ကျယ်ပြန့်စွာ ရွေးချယ်နိုင်သည်။</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-white rounded-xl border border-slate-100 custom-shadow flex gap-4">
+                    <div class="text-4xl">🗣️</div>
+                    <div>
+                        <h4 class="font-bold text-blue-900">English Medium</h4>
+                        <p class="text-sm text-slate-600">အဆင့်မြင့်ပညာရေးအားလုံးကို အင်္ဂလိပ်ဘာသာစကားဖြင့်သာ သင်ကြားပေးသည်။</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-white rounded-xl border border-slate-100 custom-shadow flex gap-4">
+                    <div class="text-4xl">🏛️</div>
+                    <div>
+                        <h4 class="font-bold text-blue-900">Massive Infrastructure</h4>
+                        <p class="text-sm text-slate-600">တက္ကသိုလ် ၈၀၀ ကျော်နှင့် ကောလိပ် ၃၉,၀၀၀ ကျော်ရှိသော ကမ္ဘာ့တတိယအကြီးဆုံးစနစ်။</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW SECTION -->
+        <section id="how" class="section-content">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">How - လျှောက်ထားမှုပုံစံနှင့် ဗီဇာလုပ်ငန်းစဉ်</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-10">
+                <div class="relative">
+                    <h4 class="font-bold text-lg mb-6 flex items-center gap-2">📌 လျှောက်ထားပုံ အဆင့်ဆင့်</h4>
+                    <div class="space-y-8 relative before:content-[''] before:absolute before:left-3 before:top-0 before:bottom-0 before:w-1 before:bg-blue-200">
+                        <div class="relative pl-10">
+                            <span class="absolute left-0 top-0 w-7 h-7 bg-blue-600 text-white text-xs flex items-center justify-center rounded-full z-10">1</span>
+                            <h5 class="font-bold text-slate-800">Online Registration</h5>
+                            <p class="text-sm text-slate-600">Global Arcus ပေါ်တယ်တွင် မှတ်ပုံတင်ရမည်။</p>
+                        </div>
+                        <div class="relative pl-10">
+                            <span class="absolute left-0 top-0 w-7 h-7 bg-blue-600 text-white text-xs flex items-center justify-center rounded-full z-10">2</span>
+                            <h5 class="font-bold text-slate-800">Entrance Exam</h5>
+                            <p class="text-sm text-slate-600">သတ်မှတ်ထားသော စာမေးပွဲကို အောင်မြင်ရန် လိုအပ်သည်။</p>
+                        </div>
+                        <div class="relative pl-10">
+                            <span class="absolute left-0 top-0 w-7 h-7 bg-blue-600 text-white text-xs flex items-center justify-center rounded-full z-10">3</span>
+                            <h5 class="font-bold text-slate-800">Fee Payment ($500)</h5>
+                            <p class="text-sm text-slate-600">ကနဦး မှတ်ပုံတင်ကြေး ပေးသွင်းပြီး ဝင်ခွင့်စာရယူရန်။</p>
+                        </div>
+                        <div class="relative pl-10">
+                            <span class="absolute left-0 top-0 w-7 h-7 bg-blue-600 text-white text-xs flex items-center justify-center rounded-full z-10">4</span>
+                            <h5 class="font-bold text-slate-800">Visa Processing</h5>
+                            <p class="text-sm text-slate-600">အိန္ဒိယသံရုံးသို့ ဗီဇာလျှောက်ထားခြင်း (Global Arcus မှ ကူညီသည်)။</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100">
+                    <h4 class="font-bold text-lg mb-4 text-center">ဗီဇာလိုအပ်ချက်များ</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="p-3 border-b border-slate-50 flex justify-between"><span>တက္ကသိုလ်ဝင်ခွင့်စာ (Admission Letter)</span> ✅</li>
+                        <li class="p-3 border-b border-slate-50 flex justify-between"><span>မူရင်း နိုင်ငံကူးလက်မှတ်</span> ✅</li>
+                        <li class="p-3 border-b border-slate-50 flex justify-between"><span>ဘဏ်စာရင်းရှင်းတမ်း (Bank Statement)</span> ✅</li>
+                        <li class="p-3 border-b border-slate-50 flex justify-between"><span>ခရီးစဉ်မှတ်တမ်း (Travel Itinerary)</span> ✅</li>
+                        <li class="p-3 bg-blue-50 text-blue-800 font-bold flex justify-between rounded"><span>ဗီဇာကြေး (Visa Fee)</span> <span>$82</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHEN SECTION -->
+        <section id="when" class="section-content">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">When - အရေးကြီးသော အချိန်ဇယားများ</h2>
+            
+            <div class="bg-white rounded-xl custom-shadow overflow-hidden border border-slate-200">
+                <div class="bg-blue-800 p-4 text-white font-bold text-center">နှစ်စဉ်လုပ်ငန်းစဉ်များ (Cycle)</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                    <div class="p-6 text-center">
+                        <span class="block text-blue-600 font-bold mb-2">JULY 1 - 3</span>
+                        <p class="text-xs text-slate-600 italic">Deadline for Application</p>
+                    </div>
+                    <div class="p-6 text-center">
+                        <span class="block text-blue-600 font-bold mb-2">JANUARY 31</span>
+                        <p class="text-xs text-slate-600 italic">Fee Payment Deadline</p>
+                    </div>
+                    <div class="p-6 text-center">
+                        <span class="block text-blue-600 font-bold mb-2">AUGUST 16</span>
+                        <p class="text-xs text-slate-600 italic">Report to Universities (Group A)</p>
+                    </div>
+                    <div class="p-6 text-center">
+                        <span class="block text-blue-600 font-bold mb-2">SEPTEMBER 1</span>
+                        <p class="text-xs text-slate-600 italic">Report to Universities (SOA)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 p-8 bg-slate-900 text-white rounded-2xl relative overflow-hidden">
+                <h4 class="text-2xl font-bold mb-4">Expert Analysis</h4>
+                <p class="text-slate-400 mb-6 leading-relaxed">
+                    Global Arcus ၏ Business Model ကို ဆန်းစစ်လျှင် ကျောင်းသားထံမှ ဝန်ဆောင်ခမယူဘဲ တက္ကသိုလ်များထံမှ referral commission (တစ်ဦးလျှင် $200 ခန့်) ဖြင့် လည်ပတ်နေခြင်းဖြစ်ပြီး ထိုရငွေများဖြင့် "Arcus Care" ကဲ့သို့သော လူမှုအကျိုးပြုလုပ်ငန်းများကို ဆောင်ရွက်နေခြင်း ဖြစ်သည်။
+                </p>
+                <div class="flex gap-4">
+                    <span class="px-3 py-1 bg-blue-700 rounded-full text-xs">Sustainability</span>
+                    <span class="px-3 py-1 bg-green-700 rounded-full text-xs">Social Impact</span>
+                    <span class="px-3 py-1 bg-amber-700 rounded-full text-xs">Scholarship Integrity</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Tab Section Management
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Remove active class from nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show current section
+            document.getElementById(sectionId).classList.add('active');
+            // Add active class to corresponding nav link
+            const navLink = document.getElementById('nav-' + sectionId);
+            if (navLink) navLink.classList.add('active');
+
+            // Trigger chart animations if needed
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Charts Initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Overview Chart
+            const ctx1 = document.getElementById('overviewChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Nigeria', 'Zimbabwe', 'S. Sudan', 'Sierra Leone', 'Liberia', 'Somalia', 'Lesotho'],
+                    datasets: [{
+                        label: 'Key Target African Markets (Interest Levels)',
+                        data: [95, 88, 75, 65, 60, 55, 45],
+                        backgroundColor: '#1e40af'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Scholarship Chart
+            const ctx2 = document.getElementById('scholarshipChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Scholarship Portion (Hostel/Food)', 'Tuition (Self-Paid)', 'Flight Ticket (Bonus)', 'Reg Fee (Self-Paid)'],
+                    datasets: [{
+                        data: [40, 50, 5, 5],
+                        backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '% Approx';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
